@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><title>Quản lý sản phẩm</title>
+  <link rel="icon" type="image/svg+xml" href="/images/doctor-icon.svg">
+  <link rel="stylesheet" href="/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="admin-wrap">
+  <aside class="admin-sidebar">
+    <div class="logo" style="display:flex;align-items:center;gap:8px;"><img src="/images/doctor-icon.svg" style="width:26px;height:26px;filter:brightness(10);">VitaGreen Admin</div>
+    <nav>
+      <a href="/admin">📊 Dashboard</a>
+      <a href="/admin/products" class="active">💊 Sản phẩm</a>
+      <a href="/admin/orders">📦 Đơn hàng</a>
+      <a href="/admin/reviews">⭐ Review</a>
+      <a href="/admin/blogs">📝 Blog</a>
+      <a href="/" target="_blank">🌐 Xem website</a>
+      <a href="/admin/logout" style="color:#e24b4a;">🚪 Đăng xuất</a>
+    </nav>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-header" style="display:flex;justify-content:space-between;align-items:center;">
+      <h1>Sản phẩm (<%= products.length %>)</h1>
+      <a href="/admin/products/new" class="btn btn-primary">+ Thêm sản phẩm</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tên sản phẩm</th><th>Danh mục</th><th>Thế giới</th><th>Giá</th><th>Tồn kho</th><th>Nổi bật</th><th>Thao tác</th></tr></thead>
+        <tbody>
+          <% products.forEach(p => { %>
+          <tr>
+            <td><strong><%= p.name %></strong></td>
+            <td><%= p.category %></td>
+            <td><span class="badge <%= p.world==='pharma'?'badge-info':'badge-success' %>"><%= p.world==='pharma'?'💊 Thuốc':'🌿 Thiên nhiên' %></span></td>
+            <td><%= p.price.toLocaleString('vi-VN') %>đ</td>
+            <td><span class="badge <%= p.inStock?'badge-success':'badge-danger' %>"><%= p.inStock?'Còn':'Hết' %></span></td>
+            <td><%= p.featured?'⭐':'—' %></td>
+            <td style="display:flex;gap:8px;">
+              <a href="/admin/products/edit/<%= p._id %>" class="btn btn-sm btn-primary">Sửa</a>
+              <form method="POST" action="/admin/products/delete/<%= p._id %>" onsubmit="return confirm('Xóa sản phẩm này?')">
+                <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+              </form>
+            </td>
+          </tr>
+          <% }); %>
+          <% if (!products.length) { %><tr><td colspan="7" style="text-align:center;color:#aaa;padding:24px;">Chưa có sản phẩm nào. <a href="/admin/products/new">Thêm ngay →</a></td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

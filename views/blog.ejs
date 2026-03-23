@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/images/pill-icon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Sức Khỏe — VitaGreen</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    .blog-header { background:#1a1a2e; padding:56px 0 40px; color:white; text-align:center; }
+    .blog-header h1 { font-size:32px; font-weight:600; margin-bottom:8px; }
+    .blog-header p { font-size:14px; color:rgba(255,255,255,0.6); }
+    .blog-filter { display:flex; justify-content:center; gap:10px; margin-top:24px; }
+    .blog-wrap { max-width:1100px; margin:0 auto; padding:48px 32px; }
+    .blog-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:24px; }
+    .blog-card { background:white; border-radius:14px; overflow:hidden; border:1px solid #e8edf5; transition:transform 0.25s, box-shadow 0.25s; display:block; }
+    .blog-card:hover { transform:translateY(-4px); box-shadow:0 12px 36px rgba(0,0,0,0.1); }
+    .blog-card-img { height:180px; background:#f0f5fb; display:flex; align-items:center; justify-content:center; font-size:48px; overflow:hidden; }
+    .blog-card-img img { width:100%; height:100%; object-fit:cover; }
+    .blog-card-body { padding:18px 20px; }
+    .blog-cat { font-size:10px; font-weight:500; padding:3px 10px; border-radius:20px; background:#f0f5fb; color:#185fa5; margin-bottom:10px; display:inline-block; }
+    .blog-card-body h3 { font-size:15px; font-weight:600; color:#1a1a2e; margin-bottom:8px; line-height:1.4; }
+    .blog-card-body p { font-size:12px; color:#777; line-height:1.7; margin-bottom:12px; }
+    .blog-meta { font-size:11px; color:#aaa; }
+  </style>
+</head>
+<body>
+<nav style="background:#1a1a2e;padding:16px 32px;display:flex;justify-content:space-between;align-items:center;">
+  <a href="/" style="color:white;font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;text-decoration:none;">
+    <img src="/images/pill-icon.svg" style="width:20px;height:20px;filter:brightness(10);"> VitaGreen
+  </a>
+  <div style="display:flex;gap:20px;align-items:center;">
+    <a href="/pharma" style="color:rgba(255,255,255,0.7);font-size:13px;">💊 Nhà thuốc</a>
+    <a href="/nature" style="color:rgba(255,255,255,0.7);font-size:13px;">🌿 Thiên nhiên</a>
+    <a href="/blog" style="color:white;font-size:13px;font-weight:500;">📖 Blog</a>
+    <a href="/ve-chung-toi" style="color:rgba(255,255,255,0.7);font-size:13px;">Về chúng tôi</a>
+    <a href="/order" style="background:#378add;color:white;font-size:12px;padding:7px 16px;border-radius:20px;">Đặt hàng</a>
+  </div>
+</nav>
+<div class="blog-header">
+  <h1>Góc Kiến Thức Sức Khỏe</h1>
+  <p>Thông tin y tế chuyên sâu, kinh nghiệm dùng thuốc và bí quyết sống khỏe từ đội ngũ dược sĩ VitaGreen</p>
+  <div class="blog-filter">
+    <a href="/blog" class="filter-chip <%= !world && !category ?'active':'' %>" style="color:white;border-color:rgba(255,255,255,0.3);">Tất cả</a>
+    <a href="/blog?category=suc-khoe" class="filter-chip <%= category==='suc-khoe'?'active':'' %>" style="color:white;border-color:rgba(255,255,255,0.3);">❤️ Sức khỏe</a>
+    <a href="/blog?category=thuoc" class="filter-chip <%= category==='thuoc'?'active':'' %>" style="color:white;border-color:rgba(255,255,255,0.3);">💊 Thuốc</a>
+    <a href="/blog?category=thien-nhien" class="filter-chip <%= category==='thien-nhien'?'active':'' %>" style="color:white;border-color:rgba(255,255,255,0.3);">🌿 Thiên nhiên</a>
+    <a href="/blog?category=dinh-duong" class="filter-chip <%= category==='dinh-duong'?'active':'' %>" style="color:white;border-color:rgba(255,255,255,0.3);">🥗 Dinh dưỡng</a>
+  </div>
+</div>
+
+<div class="blog-wrap">
+  <% if (blogs.length > 0) { %>
+  <div class="blog-grid">
+    <% blogs.forEach(b => { %>
+    <a href="/blog/<%= b._id %>" class="blog-card">
+      <div class="blog-card-img">
+        <% if(b.image) { %><img src="<%= b.image %>" alt="<%= b.title %>"><% } else { %><%= b.world==='pharma'?'💊':b.world==='nature'?'🌿':'📖' %><% } %>
+      </div>
+      <div class="blog-card-body">
+        <span class="blog-cat">
+          <%= b.category==='suc-khoe'?'❤️ Sức khỏe':b.category==='thien-nhien'?'🌿 Thiên nhiên':b.category==='thuoc'?'💊 Thuốc':b.category==='dinh-duong'?'🥗 Dinh dưỡng':'📖 Blog' %>
+        </span>
+        <h3><%= b.title %></h3>
+        <p><%= (b.excerpt || b.content).substring(0,110) %>...</p>
+        <div class="blog-meta"><%= new Date(b.createdAt).toLocaleDateString('vi-VN') %></div>
+      </div>
+    </a>
+    <% }); %>
+  </div>
+  <% } else { %>
+  <div style="text-align:center;padding:80px 0;color:#aaa;">
+    <div style="font-size:48px;">📖</div>
+    <p style="margin-top:12px;font-size:14px;">Chưa có bài viết nào.</p>
+  </div>
+  <% } %>
+</div>
+
+<%- include('./partials/footer') %>
+</body>
+</html>

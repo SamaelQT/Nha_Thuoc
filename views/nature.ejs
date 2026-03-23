@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/images/pill-icon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thực phẩm thiên nhiên — VitaGreen Nature</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    .world-header { background: #0d2208; padding: 64px 0 48px; color: white; }
+    .world-header-inner { max-width:1200px; margin:0 auto; padding:0 32px; }
+    .world-nav { display:flex; gap:20px; align-items:center; margin-bottom:32px; }
+    .world-nav a { font-size:13px; color:rgba(255,255,255,0.65); }
+    .world-nav a:hover { color:white; }
+    .world-nav .sep { color:rgba(255,255,255,0.3); }
+    .world-header h1 { font-size:36px; font-weight:600; margin-bottom:10px; }
+    .world-header p { font-size:14px; color:rgba(255,255,255,0.65); }
+    .filter-bar { background:white; border-bottom:1px solid #e8edf5; padding:16px 0; position:sticky; top:0; z-index:50; }
+    .filter-bar-inner { max-width:1200px; margin:0 auto; padding:0 32px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .filter-chip { font-size:12px; padding:6px 16px; border-radius:20px; border:1px solid #dde2ea; color:#555; cursor:pointer; transition:all 0.2s; }
+    .filter-chip:hover, .filter-chip.active { background:#0d2208; color:white; border-color:#0d2208; }
+    .search-box { margin-left:auto; display:flex; gap:8px; }
+    .search-box input { padding:8px 14px; border:1px solid #dde2ea; border-radius:8px; font-size:13px; font-family:inherit; outline:none; width:220px; }
+    .products-wrap { max-width:1200px; margin:0 auto; padding:40px 32px; }
+    .empty-state { text-align:center; padding:80px 0; color:#aaa; }
+  </style>
+</head>
+<body>
+<div class="world-header">
+  <div class="world-header-inner">
+    <div class="world-nav">
+      <a href="/">← Trang chủ</a>
+      <span class="sep">|</span>
+      <a href="/pharma">💊 Chuyển sang Nhà thuốc</a>
+    </div>
+    <span class="world-tag nature-tag" style="margin-bottom:16px;">Thực phẩm thiên nhiên</span>
+    <h1>🌿 Thiên nhiên & Sức khỏe</h1>
+    <p>Gừng, nghệ, thảo mộc nguyên chất — tốt cho cả gia đình</p>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="filter-bar-inner">
+    <a href="/nature" class="filter-chip <%= !category ? 'active' : '' %>">Tất cả</a>
+    <a href="/nature?category=gung-nghe" class="filter-chip <%= category==='gung-nghe' ? 'active' : '' %>">Gừng & Nghệ</a>
+    <a href="/nature?category=thao-moc" class="filter-chip <%= category==='thao-moc' ? 'active' : '' %>">Thảo mộc</a>
+    <a href="/nature?category=thuc-pham-sach" class="filter-chip <%= category==='thuc-pham-sach' ? 'active' : '' %>">Thực phẩm sạch</a>
+    <div class="search-box">
+      <form method="GET" action="/nature" style="display:flex;gap:8px;">
+        <input type="text" name="search" value="<%= search || '' %>" placeholder="Tìm sản phẩm...">
+        <button type="submit" class="btn btn-success btn-sm">Tìm</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="products-wrap">
+  <% if (products.length > 0) { %>
+  <div class="products-grid">
+    <% products.forEach(p => { %>
+    <a href="/product/<%= p._id %>" class="product-card nature-card">
+      <div class="card-img">
+        <% if(p.image) { %><img src="<%= p.image %>" alt="<%= p.name %>"><% } else { %>
+        <div class="card-img-placeholder green-placeholder">🌿</div><% } %>
+        <% if(!p.inStock) { %><span class="stock-badge out">Hết hàng</span><% } else { %><span class="stock-badge in">Còn hàng</span><% } %>
+      </div>
+      <div class="card-body">
+        <h3><%= p.name %></h3>
+        <p><%= p.description.substring(0,90) %>...</p>
+        <div class="card-footer">
+          <span class="price"><%= formatPrice(p.price) %>đ</span>
+          <span class="order-link">Đặt hàng →</span>
+        </div>
+      </div>
+    </a>
+    <% }); %>
+  </div>
+  <% } else { %>
+  <div class="empty-state">
+    <div style="font-size:48px;">🌿</div>
+    <p>Không tìm thấy sản phẩm nào.</p>
+    <a href="/nature" style="font-size:13px;color:#639922;">Xem tất cả sản phẩm</a>
+  </div>
+  <% } %>
+</div>
+
+<%- include('./partials/footer') %>
+</body>
+</html>

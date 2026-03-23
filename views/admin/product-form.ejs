@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><title><%= product ? 'Sửa' : 'Thêm' %> sản phẩm</title>
+  <link rel="icon" type="image/svg+xml" href="/images/doctor-icon.svg">
+  <link rel="stylesheet" href="/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="admin-wrap">
+  <aside class="admin-sidebar">
+    <div class="logo" style="display:flex;align-items:center;gap:8px;"><img src="/images/doctor-icon.svg" style="width:26px;height:26px;filter:brightness(10);">VitaGreen Admin</div>
+    <nav>
+      <a href="/admin">📊 Dashboard</a>
+      <a href="/admin/products" class="active">💊 Sản phẩm</a>
+      <a href="/admin/orders">📦 Đơn hàng</a>
+      <a href="/admin/reviews">⭐ Review</a>
+      <a href="/admin/blogs">📝 Blog</a>
+      <a href="/" target="_blank">🌐 Xem website</a>
+      <a href="/admin/logout" style="color:#e24b4a;">🚪 Đăng xuất</a>
+    </nav>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-header">
+      <h1><%= product ? 'Sửa sản phẩm' : 'Thêm sản phẩm mới' %></h1>
+    </div>
+    <div class="form-card">
+      <form method="POST" action="/admin/products/<%= product ? 'edit/'+product._id : 'new' %>" enctype="multipart/form-data">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Tên sản phẩm *</label>
+            <input type="text" name="name" value="<%= product?.name || '' %>" required>
+          </div>
+          <div class="form-group">
+            <label>Giá (VNĐ) *</label>
+            <input type="text" name="price" value="<%= product?.price ? product.price.toLocaleString('vi-VN') : '' %>" placeholder="VD: 120.000" required oninput="this.value=this.value.replace(/[^0-9.]/g,'')">
+          </div>
+          <div class="form-group">
+            <label>Giá gốc (VNĐ)</label>
+            <input type="text" name="originalPrice" value="<%= product?.originalPrice ? product.originalPrice.toLocaleString('vi-VN') : '' %>" placeholder="VD: 150.000 (để trống nếu không sale)" oninput="this.value=this.value.replace(/[^0-9.]/g,'')">
+          </div>
+          <div class="form-group">
+            <label>Thế giới *</label>
+            <select name="world" required>
+              <option value="pharma" <%= product?.world==='pharma'?'selected':'' %>>💊 Nhà thuốc</option>
+              <option value="nature" <%= product?.world==='nature'?'selected':'' %>>🌿 Thiên nhiên</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Danh mục *</label>
+            <select name="category" required>
+              <optgroup label="Thuốc">
+                <option value="thuoc-nhap-khau" <%= product?.category==='thuoc-nhap-khau'?'selected':'' %>>Thuốc nhập khẩu</option>
+                <option value="thuoc-bo" <%= product?.category==='thuoc-bo'?'selected':'' %>>Thuốc bổ</option>
+                <option value="tim-mach" <%= product?.category==='tim-mach'?'selected':'' %>>Tim mạch</option>
+                <option value="vitamin" <%= product?.category==='vitamin'?'selected':'' %>>Vitamin</option>
+              </optgroup>
+              <optgroup label="Thiên nhiên">
+                <option value="gung-nghe" <%= product?.category==='gung-nghe'?'selected':'' %>>Gừng & Nghệ</option>
+                <option value="thao-moc" <%= product?.category==='thao-moc'?'selected':'' %>>Thảo mộc</option>
+                <option value="thuc-pham-sach" <%= product?.category==='thuc-pham-sach'?'selected':'' %>>Thực phẩm sạch</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tags (cách nhau bởi dấu phẩy)</label>
+            <input type="text" name="tags" value="<%= product?.tags?.join(', ') || '' %>" placeholder="VD: bổ não, vitamin C">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mô tả *</label>
+          <textarea name="description" required><%= product?.description || '' %></textarea>
+        </div>
+        <div class="form-group">
+          <label>Thành phần</label>
+          <textarea name="ingredients"><%= product?.ingredients || '' %></textarea>
+        </div>
+        <div class="form-group">
+          <label>Hướng dẫn sử dụng</label>
+          <textarea name="usage"><%= product?.usage || '' %></textarea>
+        </div>
+        <div class="form-group">
+          <label>Ảnh sản phẩm (chọn nhiều ảnh cùng lúc)</label>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <input type="file" name="images" accept="image/*" multiple id="imageInput">
+            <span id="imgCount" style="font-size:12px;color:#639922;font-weight:500;"></span>
+          </div>
+
+          <% if (product?.images && product.images.length > 0) { %>
+          <div style="margin-bottom:12px;">
+            <p style="font-size:12px;color:#888;margin-bottom:10px;">Ảnh hiện tại — <strong>Click ☆ để đặt làm ảnh chính</strong>, click ✕ để xóa:</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;" id="existingImages">
+              <% product.images.forEach((img, i) => { %>
+              <div style="position:relative;display:inline-block;" id="imgwrap-<%= i %>">
+                <img src="<%= img %>" style="height:90px;width:90px;object-fit:cover;border-radius:8px;border:2px solid <%= i===0?'#378add':'#e8edf5' %>;" id="imgbox-<%= i %>">
+                <!-- DELETE button -->
+                <label style="position:absolute;top:4px;right:4px;background:rgba(226,75,74,0.9);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                  <input type="checkbox" name="deleteImages" value="<%= img %>" style="display:none;" onchange="this.parentElement.parentElement.style.opacity=this.checked?'0.4':'1'">
+                  <span style="color:white;font-size:11px;line-height:1;">✕</span>
+                </label>
+                <!-- SET AS MAIN button -->
+                <label style="position:absolute;top:4px;left:4px;background:rgba(55,138,221,0.9);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;" onclick="setMainImg('<%= img %>', <%= i %>)" title="Đặt làm ảnh chính">
+                  <%= i===0 ? '★' : '☆' %>
+                </label>
+                <% if (i === 0) { %><span style="position:absolute;bottom:4px;left:0;right:0;text-align:center;background:rgba(55,138,221,0.9);color:white;font-size:9px;padding:2px 0;border-radius:0 0 6px 6px;" id="mainlabel-<%= i %>">Ảnh chính</span><% } else { %><span id="mainlabel-<%= i %>"></span><% } %>
+              </div>
+              <% }); %>
+            </div>
+            <input type="hidden" name="mainImage" id="mainImageInput" value="<%= product.images[0] %>">
+          </div>
+          <% } else if (product?.image) { %>
+          <div style="margin-bottom:10px;">
+            <img src="<%= product.image %>" style="height:90px;width:90px;object-fit:cover;border-radius:8px;border:2px solid #378add;">
+            <p style="font-size:11px;color:#888;margin-top:4px;">Ảnh chính</p>
+          </div>
+          <% } %>
+
+          <!-- Preview ảnh mới chọn -->
+          <div id="previewWrap" style="display:none;margin-top:10px;">
+            <p style="font-size:12px;color:#888;margin-bottom:8px;">Ảnh mới sẽ thêm vào:</p>
+            <div id="previewList" style="display:flex;flex-wrap:wrap;gap:10px;"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:24px;margin-bottom:20px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" name="inStock" <%= product?.inStock!==false?'checked':'' %>> Còn hàng
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" name="featured" <%= product?.featured?'checked':'' %>> Sản phẩm nổi bật
+          </label>
+        </div>
+        <div style="display:flex;gap:12px;">
+          <button type="submit" class="btn btn-primary"><%= product ? 'Cập nhật' : 'Thêm sản phẩm' %></button>
+          <a href="/admin/products" class="btn" style="background:#f0f0f0;color:#333;">Hủy</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+<script>
+document.getElementById('imageInput').addEventListener('change', function() {
+  const files = Array.from(this.files);
+  const wrap = document.getElementById('previewWrap');
+  const list = document.getElementById('previewList');
+  list.innerHTML = '';
+  if (files.length === 0) { wrap.style.display = 'none'; return; }
+  wrap.style.display = 'block';
+  files.forEach((file, i) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const div = document.createElement('div');
+      div.style.cssText = 'position:relative;display:inline-block;';
+      div.innerHTML = `
+        <img src="${e.target.result}" style="height:90px;width:90px;object-fit:cover;border-radius:8px;border:2px solid #c0dd97;">
+        <span style="position:absolute;bottom:4px;left:4px;background:rgba(99,153,34,0.9);color:white;font-size:9px;padding:2px 5px;border-radius:3px;">${file.name.substring(0,12)}</span>
+        ${i===0?'<span style="position:absolute;top:4px;left:4px;background:rgba(55,138,221,0.9);color:white;font-size:9px;padding:2px 5px;border-radius:3px;">Chính</span>':''}
+      `;
+      list.appendChild(div);
+    };
+    reader.readAsDataURL(file);
+  });
+  document.getElementById('imgCount').textContent = `${files.length} ảnh đã chọn`;
+});
+
+function setMainImg(src, idx) {
+  document.getElementById('mainImageInput').value = src;
+  // Reset all borders and stars
+  document.querySelectorAll('[id^="imgbox-"]').forEach((el, i) => {
+    el.style.border = '2px solid #e8edf5';
+  });
+  document.querySelectorAll('[id^="mainlabel-"]').forEach(el => el.textContent = '');
+  // Highlight selected
+  const box = document.getElementById('imgbox-' + idx);
+  if (box) box.style.border = '2px solid #378add';
+  const lbl = document.getElementById('mainlabel-' + idx);
+  if (lbl) { lbl.textContent = 'Ảnh chính'; lbl.style.cssText = 'position:absolute;bottom:4px;left:0;right:0;text-align:center;background:rgba(55,138,221,0.9);color:white;font-size:9px;padding:2px 0;border-radius:0 0 6px 6px;'; }
+}
+</script>
+</body>
+</html>

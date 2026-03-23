@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VitaGreen — Thuốc Nhập Khẩu & Thực Phẩm Thiên Nhiên</title>
+  <link rel="icon" type="image/svg+xml" href="/images/pill-icon.svg">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .trust-strip{background:#0b1e3a;padding:18px 0;}
+    .trust-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;justify-content:center;gap:40px;flex-wrap:wrap;}
+    .trust-item{display:flex;align-items:center;gap:9px;color:rgba(255,255,255,0.82);font-size:12px;}
+    .trust-icon{font-size:18px;}
+    .section-tabs{display:flex;gap:4px;justify-content:center;margin-bottom:32px;background:#ececec;border-radius:12px;padding:4px;width:fit-content;margin-left:auto;margin-right:auto;}
+    .section-tab{padding:8px 22px;border-radius:9px;font-size:13px;font-weight:500;border:none;background:transparent;cursor:pointer;color:#666;transition:all 0.2s;font-family:inherit;}
+    .section-tab.active{background:white;color:#1a1a2e;box-shadow:0 1px 4px rgba(0,0,0,0.1);}
+    .sale-badge{position:absolute;top:12px;left:12px;background:#e24b4a;color:white;font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;z-index:2;}
+    .symptom-section{background:#f8f9fa;padding:72px 0;}
+    .symptom-inner{max-width:820px;margin:0 auto;padding:0 32px;text-align:center;}
+    .symptom-inner h2{font-size:28px;font-weight:600;margin-bottom:10px;}
+    .symptom-inner>p{font-size:14px;color:#666;margin-bottom:32px;line-height:1.7;}
+    .symptom-search{display:flex;gap:12px;margin-bottom:24px;}
+    .symptom-search input{flex:1;padding:14px 20px;border:2px solid #e8edf5;border-radius:12px;font-size:15px;font-family:inherit;outline:none;transition:border 0.2s;}
+    .symptom-search input:focus{border-color:#378add;}
+    .symptom-search button{padding:14px 28px;background:#378add;color:white;border:none;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;}
+    .symptom-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:32px;}
+    .symptom-tag{font-size:12px;padding:6px 16px;border-radius:20px;border:1px solid #dde2ea;color:#555;cursor:pointer;transition:all 0.2s;background:white;}
+    .symptom-tag:hover{background:#378add;color:white;border-color:#378add;}
+    .symptom-results{display:none;}
+    .symptom-results.show{display:block;}
+    .symptom-result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:20px;text-align:left;}
+  </style>
+</head>
+<body>
+
+<section class="hero-split">
+  <nav class="hero-nav">
+    <div class="nav-logo" style="display:flex;align-items:center;gap:9px;">
+      <img src="/images/pill-icon.svg" style="width:24px;height:24px;filter:brightness(10);">
+      VitaGreen
+    </div>
+    <div class="nav-links">
+      <a href="/ve-chung-toi">Về chúng tôi</a>
+      <a href="/blog">Blog sức khỏe</a>
+      <a href="/lien-he">Liên hệ</a>
+      <a href="/order" class="nav-order-btn">Đặt hàng</a>
+    </div>
+  </nav>
+
+  <div class="panels-wrap" id="panelsWrap">
+    <!-- PHARMA PANEL -->
+    <div class="panel panel-pharma" id="panelPharma" onclick="window.location='/pharma'">
+      <svg class="panel-svg" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="700" fill="#04091a"/>
+        <rect x="0" y="0" width="600" height="430" fill="#070f28"/>
+        <rect x="40" y="38" width="520" height="14" rx="7" fill="#d0eaff" opacity="0.95"/>
+        <rect x="40" y="38" width="520" height="14" rx="7" fill="white" opacity="0.15"/>
+        <ellipse cx="300" cy="55" rx="280" ry="55" fill="#4aa8ff" opacity="0.07"/>
+        <ellipse cx="300" cy="52" rx="180" ry="28" fill="#a0d4ff" opacity="0.12"/>
+        <rect x="0" y="55" width="5" height="360" rx="2" fill="#378add" opacity="0.7"/>
+        <rect x="595" y="55" width="5" height="360" rx="2" fill="#378add" opacity="0.7"/>
+        <ellipse cx="0" cy="220" rx="50" ry="140" fill="#378add" opacity="0.07"/>
+        <ellipse cx="600" cy="220" rx="50" ry="140" fill="#378add" opacity="0.07"/>
+        <rect x="0" y="435" width="600" height="265" fill="#030710"/>
+        <rect x="0" y="435" width="600" height="3" fill="#1a3a70" opacity="0.8"/>
+        <line x1="0" y1="475" x2="600" y2="475" stroke="#0d1e48" stroke-width="0.8"/>
+        <line x1="0" y1="520" x2="600" y2="520" stroke="#0d1e48" stroke-width="0.8"/>
+        <line x1="0" y1="570" x2="600" y2="570" stroke="#0d1e48" stroke-width="0.8"/>
+        <line x1="75" y1="435" x2="55" y2="700" stroke="#0d1e48" stroke-width="0.6"/>
+        <line x1="200" y1="435" x2="180" y2="700" stroke="#0d1e48" stroke-width="0.6"/>
+        <line x1="300" y1="435" x2="288" y2="700" stroke="#0d1e48" stroke-width="0.6"/>
+        <line x1="400" y1="435" x2="392" y2="700" stroke="#0d1e48" stroke-width="0.6"/>
+        <line x1="525" y1="435" x2="520" y2="700" stroke="#0d1e48" stroke-width="0.6"/>
+        <ellipse cx="300" cy="445" rx="100" ry="11" fill="#378add" opacity="0.08"/>
+        <!-- LEFT SHELF -->
+        <rect x="8" y="60" width="138" height="378" rx="4" fill="#091830"/>
+        <rect x="8" y="60" width="138" height="6" rx="2" fill="#1e4a8a"/>
+        <rect x="10" y="138" width="134" height="5" fill="#1a3f80"/>
+        <rect x="10" y="138" width="134" height="2" fill="#378add" opacity="0.5"/>
+        <rect x="10" y="218" width="134" height="5" fill="#1a3f80"/>
+        <rect x="10" y="218" width="134" height="2" fill="#378add" opacity="0.4"/>
+        <rect x="10" y="298" width="134" height="5" fill="#1a3f80"/>
+        <rect x="10" y="298" width="134" height="2" fill="#378add" opacity="0.4"/>
+        <rect x="10" y="368" width="134" height="5" fill="#1a3f80"/>
+        <rect x="10" y="368" width="134" height="2" fill="#378add" opacity="0.3"/>
+        <rect x="16" y="88" width="22" height="48" rx="4" fill="#378add"/><rect x="16" y="101" width="22" height="11" rx="1" fill="white" opacity="0.25"/><rect x="19" y="88" width="16" height="6" rx="3" fill="#1e5090"/>
+        <rect x="42" y="94" width="18" height="42" rx="4" fill="#5dcaa5"/><rect x="42" y="106" width="18" height="9" rx="1" fill="white" opacity="0.25"/><rect x="44" y="94" width="14" height="5" rx="2" fill="#0a5040"/>
+        <rect x="64" y="87" width="24" height="49" rx="4" fill="#7f77dd"/><rect x="64" y="101" width="24" height="11" rx="1" fill="white" opacity="0.25"/><rect x="67" y="87" width="18" height="6" rx="3" fill="#4030a0"/>
+        <rect x="92" y="92" width="20" height="44" rx="4" fill="#d85a30"/><rect x="92" y="104" width="20" height="9" rx="1" fill="white" opacity="0.25"/><rect x="94" y="92" width="16" height="5" rx="2" fill="#902010"/>
+        <rect x="116" y="90" width="18" height="46" rx="4" fill="#378add" opacity="0.75"/>
+        <rect x="17" y="91" width="4" height="16" rx="2" fill="white" opacity="0.2"/>
+        <rect x="65" y="90" width="4" height="16" rx="2" fill="white" opacity="0.2"/>
+        <rect x="13" y="145" width="26" height="68" rx="4" fill="#185fa5"/><rect x="13" y="162" width="26" height="14" rx="1" fill="white" opacity="0.2"/><rect x="16" y="145" width="20" height="7" rx="3" fill="#0c3a6a"/>
+        <rect x="44" y="148" width="20" height="65" rx="4" fill="#639922"/>
+        <rect x="68" y="145" width="28" height="68" rx="4" fill="#534ab7"/><rect x="68" y="162" width="28" height="14" rx="1" fill="white" opacity="0.2"/><rect x="71" y="145" width="22" height="7" rx="3" fill="#2a2080"/>
+        <rect x="100" y="147" width="22" height="66" rx="4" fill="#0f6e56"/>
+        <rect x="126" y="149" width="16" height="64" rx="4" fill="#d85a30" opacity="0.85"/>
+        <rect x="14" y="225" width="18" height="68" rx="3" fill="#0f6e56"/>
+        <rect x="35" y="228" width="22" height="65" rx="3" fill="#378add"/><rect x="35" y="242" width="22" height="11" rx="1" fill="white" opacity="0.2"/>
+        <rect x="61" y="225" width="20" height="68" rx="3" fill="#993556"/>
+        <rect x="85" y="228" width="18" height="65" rx="3" fill="#7f77dd"/>
+        <rect x="107" y="225" width="20" height="68" rx="3" fill="#d85a30" opacity="0.85"/>
+        <rect x="130" y="228" width="12" height="65" rx="3" fill="#378add" opacity="0.6"/>
+        <rect x="13" y="305" width="40" height="30" rx="3" fill="#122250"/><rect x="13" y="305" width="40" height="30" rx="3" fill="#378add" opacity="0.2"/><rect x="16" y="312" width="34" height="5" rx="1" fill="#378add" opacity="0.7"/>
+        <rect x="57" y="307" width="36" height="28" rx="3" fill="#122250"/><rect x="57" y="307" width="36" height="28" rx="3" fill="#5dcaa5" opacity="0.2"/>
+        <rect x="97" y="305" width="34" height="30" rx="3" fill="#122250"/><rect x="97" y="305" width="34" height="30" rx="3" fill="#7f77dd" opacity="0.2"/>
+        <!-- CENTER SHELF -->
+        <rect x="192" y="60" width="216" height="378" rx="4" fill="#091830"/>
+        <rect x="192" y="60" width="216" height="6" rx="2" fill="#1e4a8a"/>
+        <rect x="194" y="138" width="212" height="5" fill="#1a3f80"/><rect x="194" y="138" width="212" height="2" fill="#378add" opacity="0.5"/>
+        <rect x="194" y="218" width="212" height="5" fill="#1a3f80"/><rect x="194" y="218" width="212" height="2" fill="#378add" opacity="0.45"/>
+        <rect x="194" y="298" width="212" height="5" fill="#1a3f80"/><rect x="194" y="298" width="212" height="2" fill="#378add" opacity="0.4"/>
+        <rect x="194" y="368" width="212" height="5" fill="#1a3f80"/><rect x="194" y="368" width="212" height="2" fill="#378add" opacity="0.3"/>
+        <rect x="200" y="82" width="38" height="54" rx="5" fill="#378add"/><rect x="200" y="98" width="38" height="13" rx="1" fill="white" opacity="0.28"/><rect x="203" y="82" width="32" height="8" rx="4" fill="#1e5090"/><rect x="201" y="93" width="5" height="20" rx="2" fill="white" opacity="0.2"/>
+        <rect x="244" y="88" width="30" height="48" rx="5" fill="#5dcaa5"/><rect x="244" y="102" width="30" height="11" rx="1" fill="white" opacity="0.25"/>
+        <rect x="280" y="82" width="40" height="54" rx="5" fill="#7f77dd"/><rect x="280" y="98" width="40" height="13" rx="1" fill="white" opacity="0.28"/><rect x="283" y="82" width="34" height="8" rx="4" fill="#4030a0"/><rect x="281" y="93" width="5" height="20" rx="2" fill="white" opacity="0.2"/>
+        <rect x="326" y="86" width="32" height="50" rx="5" fill="#d85a30"/><rect x="326" y="100" width="32" height="12" rx="1" fill="white" opacity="0.25"/>
+        <rect x="364" y="82" width="34" height="54" rx="5" fill="#185fa5"/><rect x="364" y="98" width="34" height="13" rx="1" fill="white" opacity="0.25"/>
+        <rect x="198" y="145" width="32" height="68" rx="5" fill="#185fa5"/><rect x="198" y="162" width="32" height="15" rx="1" fill="white" opacity="0.22"/><rect x="201" y="145" width="26" height="9" rx="4" fill="#0c3a6a"/>
+        <rect x="236" y="147" width="28" height="66" rx="5" fill="#639922"/>
+        <rect x="270" y="145" width="36" height="68" rx="5" fill="#534ab7"/><rect x="270" y="162" width="36" height="15" rx="1" fill="white" opacity="0.22"/><rect x="273" y="145" width="30" height="9" rx="4" fill="#2a2080"/>
+        <rect x="312" y="148" width="30" height="65" rx="5" fill="#0f6e56"/>
+        <rect x="348" y="145" width="32" height="68" rx="5" fill="#d85a30" opacity="0.9"/>
+        <rect x="386" y="147" width="16" height="66" rx="4" fill="#378add" opacity="0.65"/>
+        <rect x="198" y="225" width="26" height="68" rx="4" fill="#0f6e56"/>
+        <rect x="228" y="228" width="30" height="65" rx="4" fill="#378add"/><rect x="228" y="244" width="30" height="12" rx="1" fill="white" opacity="0.2"/>
+        <rect x="262" y="225" width="24" height="68" rx="4" fill="#7f77dd"/>
+        <rect x="290" y="228" width="32" height="65" rx="4" fill="#185fa5"/>
+        <rect x="326" y="225" width="26" height="68" rx="4" fill="#5dcaa5"/>
+        <rect x="356" y="228" width="22" height="65" rx="4" fill="#d85a30" opacity="0.85"/>
+        <rect x="382" y="225" width="20" height="68" rx="4" fill="#534ab7" opacity="0.7"/>
+        <rect x="196" y="305" width="52" height="34" rx="3" fill="#0e1e45"/><rect x="196" y="305" width="52" height="34" rx="3" fill="#378add" opacity="0.18"/><rect x="200" y="313" width="44" height="6" rx="1" fill="#378add" opacity="0.65"/>
+        <rect x="253" y="307" width="48" height="32" rx="3" fill="#0e1e45"/><rect x="253" y="307" width="48" height="32" rx="3" fill="#5dcaa5" opacity="0.18"/>
+        <rect x="306" y="305" width="48" height="34" rx="3" fill="#0e1e45"/><rect x="306" y="305" width="48" height="34" rx="3" fill="#7f77dd" opacity="0.18"/>
+        <rect x="359" y="307" width="42" height="32" rx="3" fill="#0e1e45"/><rect x="359" y="307" width="42" height="32" rx="3" fill="#d85a30" opacity="0.18"/>
+        <!-- RIGHT SHELF -->
+        <rect x="454" y="60" width="138" height="378" rx="4" fill="#091830"/>
+        <rect x="454" y="60" width="138" height="6" rx="2" fill="#1e4a8a"/>
+        <rect x="456" y="138" width="134" height="5" fill="#1a3f80"/><rect x="456" y="138" width="134" height="2" fill="#378add" opacity="0.5"/>
+        <rect x="456" y="218" width="134" height="5" fill="#1a3f80"/><rect x="456" y="218" width="134" height="2" fill="#378add" opacity="0.4"/>
+        <rect x="456" y="298" width="134" height="5" fill="#1a3f80"/><rect x="456" y="298" width="134" height="2" fill="#378add" opacity="0.4"/>
+        <rect x="456" y="368" width="134" height="5" fill="#1a3f80"/><rect x="456" y="368" width="134" height="2" fill="#378add" opacity="0.3"/>
+        <rect x="460" y="88" width="22" height="48" rx="4" fill="#5dcaa5"/><rect x="462" y="88" width="18" height="6" rx="3" fill="#0a5040"/>
+        <rect x="486" y="94" width="18" height="42" rx="4" fill="#378add"/>
+        <rect x="508" y="87" width="24" height="49" rx="4" fill="#d85a30"/><rect x="511" y="87" width="18" height="6" rx="3" fill="#902010"/>
+        <rect x="536" y="92" width="20" height="44" rx="4" fill="#7f77dd"/>
+        <rect x="560" y="90" width="18" height="46" rx="4" fill="#5dcaa5" opacity="0.7"/>
+        <rect x="461" y="91" width="4" height="16" rx="2" fill="white" opacity="0.2"/>
+        <rect x="458" y="145" width="26" height="68" rx="4" fill="#639922"/><rect x="461" y="145" width="20" height="7" rx="3" fill="#3a6010"/>
+        <rect x="489" y="148" width="20" height="65" rx="4" fill="#378add"/>
+        <rect x="513" y="145" width="28" height="68" rx="4" fill="#185fa5"/><rect x="516" y="145" width="22" height="7" rx="3" fill="#0c3a6a"/>
+        <rect x="545" y="147" width="22" height="66" rx="4" fill="#534ab7"/>
+        <rect x="460" y="225" width="18" height="68" rx="3" fill="#378add"/>
+        <rect x="482" y="228" width="22" height="65" rx="3" fill="#0f6e56"/>
+        <rect x="508" y="225" width="20" height="68" rx="3" fill="#d85a30"/>
+        <rect x="532" y="228" width="18" height="65" rx="3" fill="#7f77dd"/>
+        <rect x="554" y="225" width="20" height="68" rx="3" fill="#378add" opacity="0.7"/>
+        <rect x="458" y="305" width="38" height="30" rx="3" fill="#122250"/><rect x="458" y="305" width="38" height="30" rx="3" fill="#5dcaa5" opacity="0.2"/>
+        <rect x="500" y="307" width="34" height="28" rx="3" fill="#122250"/><rect x="500" y="307" width="34" height="28" rx="3" fill="#378add" opacity="0.2"/>
+        <rect x="538" y="305" width="32" height="30" rx="3" fill="#122250"/><rect x="538" y="305" width="32" height="30" rx="3" fill="#7f77dd" opacity="0.2"/>
+        <!-- COUNTER DESK -->
+        <rect x="125" y="420" width="350" height="22" rx="5" fill="#142248"/>
+        <rect x="125" y="420" width="350" height="5" rx="2" fill="#378add" opacity="0.5"/>
+        <rect x="130" y="442" width="340" height="12" rx="2" fill="#0c1836"/>
+        <!-- MONITOR -->
+        <rect x="252" y="362" width="96" height="62" rx="5" fill="#050d1e"/>
+        <rect x="255" y="365" width="90" height="57" rx="4" fill="#08182e"/>
+        <rect x="258" y="368" width="84" height="51" rx="3" fill="#0e2a5a" opacity="0.7"/>
+        <rect x="261" y="371" width="78" height="9" rx="2" fill="#378add" opacity="0.55"/>
+        <rect x="261" y="384" width="60" height="4" rx="1" fill="#5dcaa5" opacity="0.45"/>
+        <rect x="261" y="391" width="45" height="3" rx="1" fill="#5dcaa5" opacity="0.3"/>
+        <rect x="261" y="397" width="52" height="3" rx="1" fill="#378add" opacity="0.35"/>
+        <rect x="261" y="409" width="20" height="5" rx="2" fill="#378add" opacity="0.5"/>
+        <rect x="293" y="424" width="14" height="8" rx="1" fill="#1a3a70"/>
+        <rect x="282" y="432" width="36" height="4" rx="2" fill="#1a3a70"/>
+        <rect x="200" y="394" width="14" height="30" rx="3" fill="#5dcaa5" opacity="0.75"/>
+        <rect x="218" y="398" width="12" height="26" rx="3" fill="#378add" opacity="0.7"/>
+        <rect x="362" y="392" width="16" height="32" rx="3" fill="#7f77dd" opacity="0.7"/>
+        <rect x="382" y="396" width="12" height="28" rx="3" fill="#d85a30" opacity="0.65"/>
+        <rect x="0" y="380" width="600" height="60" fill="#04091a" opacity="0.35"/>
+      </svg>
+
+      <div class="panel-overlay pharma-overlay"></div>
+      <div class="float-badge" style="top:100px;left:24px;"><div class="fb-label">Chứng nhận quốc tế</div><div class="fb-val">WHO · GMP · ISO 9001</div></div>
+      <div class="float-badge" style="top:100px;right:24px;"><div class="fb-label">Nhập khẩu chính ngạch</div><div class="fb-val">EU · USA · Japan</div></div>
+      <div class="panel-content">
+        <div class="product-pills">
+          <span class="ppill blue">💊 Thuốc bổ</span>
+          <span class="ppill teal">🫀 Tim mạch</span>
+          <span class="ppill purple">🧬 Vitamin</span>
+          <span class="ppill orange">🩺 Chống đột quỵ</span>
+        </div>
+        <span class="world-tag pharma-tag">Nhà thuốc nhập khẩu</span>
+        <h1 class="panel-title">Thuốc chính hãng<br><span>uy tín hàng đầu</span></h1>
+        <p class="panel-sub">Không phải mọi viên thuốc đều như nhau. VitaGreen chỉ nhập những dòng thuốc được kiểm định nghiêm ngặt tại nguồn — để sức khỏe gia đình bạn không phải đánh đổi bằng sự may rủi. Đứng sau mỗi sản phẩm là dược sĩ có chuyên môn, sẵn sàng tư vấn tận tình.</p>
+        <a href="/pharma" class="panel-btn pharma-btn">Xem sản phẩm thuốc →</a>
+      </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="split-divider" id="splitDivider">
+      <div class="divider-pill">
+        <span class="darrow">←</span><span>Khám phá</span><span class="darrow">→</span>
+      </div>
+    </div>
+
+    <!-- NATURE PANEL -->
+    <div class="panel panel-nature" id="panelNature" onclick="window.location='/nature'">
+      <svg class="panel-svg" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="700" fill="#030a02"/>
+        <rect x="0" y="0" width="600" height="300" fill="#040d02"/>
+        <circle cx="45" cy="28" r="1.4" fill="white" opacity="0.7"/>
+        <circle cx="112" cy="15" r="0.9" fill="white" opacity="0.55"/>
+        <circle cx="178" cy="42" r="1.2" fill="white" opacity="0.5"/>
+        <circle cx="298" cy="35" r="1.5" fill="white" opacity="0.65"/>
+        <circle cx="412" cy="48" r="1.2" fill="white" opacity="0.55"/>
+        <circle cx="468" cy="22" r="1.4" fill="white" opacity="0.65"/>
+        <circle cx="538" cy="38" r="0.8" fill="white" opacity="0.5"/>
+        <circle cx="572" cy="58" r="1.3" fill="white" opacity="0.6"/>
+        <circle cx="88" cy="88" r="1.1" fill="white" opacity="0.5"/>
+        <circle cx="320" cy="68" r="0.9" fill="white" opacity="0.45"/>
+        <circle cx="488" cy="82" r="1.1" fill="white" opacity="0.5"/>
+        <line x1="140" y1="55" x2="175" y2="68" stroke="white" stroke-width="0.8" opacity="0.4"/>
+        <!-- Moon -->
+        <circle cx="498" cy="55" r="22" fill="#f8f0cc" opacity="0.85"/>
+        <circle cx="506" cy="48" r="4" fill="#e8d890" opacity="0.3"/>
+        <circle cx="490" cy="60" r="3" fill="#e8d890" opacity="0.2"/>
+        <ellipse cx="498" cy="55" rx="40" ry="40" fill="#f8f0cc" opacity="0.05"/>
+        <ellipse cx="498" cy="55" rx="28" ry="28" fill="#f8f0cc" opacity="0.07"/>
+        <!-- Mountain silhouette -->
+        <path d="M0,280 L60,200 L120,240 L200,160 L280,210 L360,150 L440,200 L520,170 L600,220 L600,320 L0,320 Z" fill="#040e02" opacity="0.9"/>
+        <!-- Far forest -->
+        <ellipse cx="30" cy="360" rx="70" ry="120" fill="#060f02"/>
+        <ellipse cx="100" cy="340" rx="65" ry="130" fill="#071204"/>
+        <ellipse cx="250" cy="335" rx="78" ry="138" fill="#081505"/>
+        <ellipse cx="400" cy="338" rx="70" ry="132" fill="#071204"/>
+        <ellipse cx="550" cy="342" rx="68" ry="128" fill="#081505"/>
+        <!-- Mid trees left -->
+        <rect x="-5" y="345" width="24" height="275" rx="4" fill="#050e02"/>
+        <ellipse cx="7" cy="325" rx="56" ry="96" fill="#163808"/>
+        <ellipse cx="-10" cy="350" rx="40" ry="72" fill="#1a4a0a"/>
+        <ellipse cx="25" cy="338" rx="48" ry="84" fill="#122e06"/>
+        <rect x="42" y="328" width="22" height="292" rx="4" fill="#040c01"/>
+        <ellipse cx="53" cy="306" rx="60" ry="105" fill="#1a4a0a"/>
+        <ellipse cx="35" cy="332" rx="44" ry="78" fill="#214e0c"/>
+        <ellipse cx="53" cy="288" rx="35" ry="65" fill="#265e10"/>
+        <!-- Mid trees right -->
+        <rect x="534" y="340" width="24" height="280" rx="4" fill="#050e02"/>
+        <ellipse cx="546" cy="318" rx="58" ry="98" fill="#163808"/>
+        <ellipse cx="528" cy="345" rx="42" ry="74" fill="#1a4a0a"/>
+        <rect x="564" y="322" width="22" height="298" rx="4" fill="#040c01"/>
+        <ellipse cx="575" cy="300" rx="60" ry="106" fill="#1a4a0a"/>
+        <ellipse cx="558" cy="326" rx="44" ry="80" fill="#214e0c"/>
+        <!-- Center big trees -->
+        <rect x="210" y="295" width="28" height="325" rx="5" fill="#040c01"/>
+        <ellipse cx="224" cy="268" rx="72" ry="122" fill="#1a4a0a"/>
+        <ellipse cx="200" cy="296" rx="54" ry="92" fill="#214e0c"/>
+        <ellipse cx="248" cy="280" rx="62" ry="108" fill="#163808"/>
+        <ellipse cx="225" cy="248" rx="42" ry="78" fill="#2d6e14"/>
+        <ellipse cx="225" cy="230" rx="28" ry="52" fill="#358018"/>
+        <rect x="358" y="288" width="26" height="332" rx="5" fill="#040c01"/>
+        <ellipse cx="371" cy="260" rx="70" ry="120" fill="#163808"/>
+        <ellipse cx="348" cy="288" rx="52" ry="90" fill="#1a4a0a"/>
+        <ellipse cx="394" cy="272" rx="60" ry="106" fill="#214e0c"/>
+        <ellipse cx="372" cy="240" rx="40" ry="76" fill="#2d6e14"/>
+        <!-- Foreground trees -->
+        <rect x="-8" y="375" width="32" height="355" rx="5" fill="#020801"/>
+        <ellipse cx="8" cy="348" rx="68" ry="116" fill="#163808"/>
+        <ellipse cx="-12" cy="378" rx="52" ry="88" fill="#1a4a0a"/>
+        <ellipse cx="28" cy="360" rx="58" ry="98" fill="#122e06"/>
+        <rect x="572" y="368" width="32" height="362" rx="5" fill="#020801"/>
+        <ellipse cx="588" cy="340" rx="68" ry="118" fill="#163808"/>
+        <ellipse cx="568" cy="370" rx="52" ry="90" fill="#1a4a0a"/>
+        <!-- Ground -->
+        <rect x="0" y="510" width="600" height="190" fill="#030901"/>
+        <ellipse cx="300" cy="515" rx="310" ry="22" fill="#0e2a06" opacity="0.9"/>
+        <ellipse cx="70" cy="530" rx="55" ry="16" fill="#0d2606"/>
+        <ellipse cx="300" cy="522" rx="75" ry="18" fill="#0e2a06"/>
+        <ellipse cx="530" cy="526" rx="55" ry="16" fill="#0f2c08"/>
+        <!-- Ginger plant left -->
+        <ellipse cx="88" cy="545" rx="52" ry="22" fill="#142e08" opacity="0.9"/>
+        <path d="M50,540 Q58,490 68,510 Q74,475 84,500 Q90,468 100,492 Q108,470 118,490 Q124,462 132,482" fill="none" stroke="#3a7a1a" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M58,536 Q66,500 74,518" fill="none" stroke="#4a9020" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M92,534 Q100,498 108,514" fill="none" stroke="#4a9020" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M112,530 Q120,496 126,510" fill="none" stroke="#52a025" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="82" cy="554" rx="18" ry="8" fill="#c47a12" opacity="0.95"/>
+        <ellipse cx="82" cy="554" rx="10" ry="5" fill="#e8961e" opacity="0.7"/>
+        <ellipse cx="100" cy="558" rx="12" ry="6" fill="#ba7015" opacity="0.9"/>
+        <ellipse cx="66" cy="556" rx="9" ry="5" fill="#c47a12" opacity="0.8"/>
+        <circle cx="78" cy="558" r="3" fill="#e8a020" opacity="0.6"/>
+        <circle cx="96" cy="562" r="2.5" fill="#f0b030" opacity="0.5"/>
+        <!-- Herbs right -->
+        <ellipse cx="498" cy="542" rx="55" ry="23" fill="#142e08" opacity="0.9"/>
+        <path d="M455,537 Q463,485 473,507 Q479,470 489,495 Q495,462 505,488 Q513,465 523,486 Q529,458 538,478" fill="none" stroke="#3a7a1a" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M460,533 Q468,495 476,514" fill="none" stroke="#4a9020" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M496,531 Q504,494 512,510" fill="none" stroke="#4a9020" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="486" cy="552" rx="16" ry="7" fill="#c47a12" opacity="0.95"/>
+        <ellipse cx="504" cy="556" rx="11" ry="5" fill="#ba7015" opacity="0.9"/>
+        <ellipse cx="468" cy="554" rx="8" ry="4" fill="#c47a12" opacity="0.8"/>
+        <circle cx="482" cy="556" r="2.5" fill="#e8a020" opacity="0.6"/>
+        <!-- Center herb garden -->
+        <ellipse cx="300" cy="530" rx="82" ry="26" fill="#173010" opacity="0.85"/>
+        <path d="M235,524 Q244,474 254,496 Q261,462 270,485 Q278,455 286,478 Q294,450 302,474 Q310,452 318,474 Q326,458 334,478 Q341,462 350,482 Q358,468 366,486" fill="none" stroke="#4a9020" stroke-width="5" stroke-linecap="round"/>
+        <path d="M240,520 Q249,484 257,502" fill="none" stroke="#5aa830" stroke-width="3" stroke-linecap="round"/>
+        <path d="M278,518 Q287,482 294,498" fill="none" stroke="#5aa830" stroke-width="3" stroke-linecap="round"/>
+        <path d="M316,516 Q325,480 332,496" fill="none" stroke="#5aa830" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="295" cy="540" rx="20" ry="9" fill="#c47a12" opacity="0.9"/>
+        <ellipse cx="295" cy="540" rx="11" ry="5" fill="#e8961e" opacity="0.6"/>
+        <ellipse cx="318" cy="544" rx="14" ry="6" fill="#ba7015" opacity="0.85"/>
+        <ellipse cx="272" cy="542" rx="11" ry="5" fill="#c47a12" opacity="0.8"/>
+        <circle cx="290" cy="545" r="3" fill="#e8a020" opacity="0.55"/>
+        <!-- Fireflies -->
+        <circle cx="148" cy="390" r="3" fill="#c0dd97" opacity="0.75"/>
+        <circle cx="148" cy="390" r="9" fill="#c0dd97" opacity="0.1"/>
+        <circle cx="185" cy="355" r="2.2" fill="#c0dd97" opacity="0.6"/>
+        <circle cx="415" cy="378" r="3" fill="#c0dd97" opacity="0.75"/>
+        <circle cx="415" cy="378" r="9" fill="#c0dd97" opacity="0.1"/>
+        <circle cx="128" cy="448" r="2.5" fill="#fac775" opacity="0.6"/>
+        <circle cx="128" cy="448" r="8" fill="#fac775" opacity="0.08"/>
+        <circle cx="472" cy="440" r="2.5" fill="#fac775" opacity="0.6"/>
+        <circle cx="300" cy="360" r="3" fill="#c0dd97" opacity="0.65"/>
+        <circle cx="300" cy="360" r="9" fill="#c0dd97" opacity="0.09"/>
+        <circle cx="255" cy="430" r="2.5" fill="#fac775" opacity="0.55"/>
+        <!-- Moonlight rays -->
+        <line x1="498" y1="55" x2="285" y2="535" stroke="#d8f0a0" stroke-width="1.8" opacity="0.045"/>
+        <line x1="498" y1="55" x2="380" y2="530" stroke="#d8f0a0" stroke-width="1.2" opacity="0.035"/>
+        <!-- Mist -->
+        <rect x="0" y="560" width="600" height="140" fill="#030901" opacity="0.5"/>
+        <ellipse cx="300" cy="572" rx="310" ry="36" fill="#030901" opacity="0.5"/>
+      </svg>
+
+      <div class="panel-overlay nature-overlay"></div>
+      <div class="float-badge" style="top:100px;left:24px;"><div class="fb-label">Nguồn gốc</div><div class="fb-val">100% Thiên nhiên</div></div>
+      <div class="float-badge" style="top:100px;right:24px;"><div class="fb-label">Không có</div><div class="fb-val">Chất bảo quản</div></div>
+      <div class="panel-content">
+        <div class="product-pills">
+          <span class="ppill green">🫚 Nghệ nano</span>
+          <span class="ppill lime">🌿 Gừng tươi</span>
+          <span class="ppill amber">🍯 Mật ong rừng</span>
+          <span class="ppill sage">🌾 Thảo mộc</span>
+        </div>
+        <span class="world-tag nature-tag">Thực phẩm thiên nhiên</span>
+        <h1 class="panel-title">Sức khỏe từ<br><span>đất mẹ thiên nhiên</span></h1>
+        <p class="panel-sub">Cơ thể con người được sinh ra từ thiên nhiên — và thiên nhiên luôn có câu trả lời tốt nhất. Gừng, nghệ, thảo mộc nguyên chất không qua tẩy trắng hay chất bảo quản, giữ nguyên tinh chất từ đất, giúp cơ thể hồi phục và phòng ngừa từ bên trong.</p>
+        <a href="/nature" class="panel-btn nature-btn">Khám phá thiên nhiên →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-icon">🔬</span> Dược sĩ tư vấn trực tiếp</div>
+    <div class="trust-item"><span class="trust-icon">✈️</span> Nhập khẩu chính ngạch</div>
+    <div class="trust-item"><span class="trust-icon">🚚</span> Giao hàng TP.HCM & Đồng Nai</div>
+    <div class="trust-item"><span class="trust-icon">🔄</span> Đổi trả nếu sai sản phẩm</div>
+    <div class="trust-item"><span class="trust-icon">📞</span> Hỗ trợ 8:00 – 20:00</div>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<section style="padding:72px 0;background:#f8f9fa;">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Sản phẩm nổi bật</h2>
+      <p style="font-size:14px;color:#777;margin-top:8px;">Được khách hàng tin dùng nhiều nhất</p>
+    </div>
+    <div class="section-tabs" id="productTabs">
+      <button class="section-tab active" onclick="switchTab('pharma')">💊 Nhà thuốc</button>
+      <button class="section-tab" onclick="switchTab('nature')">🌿 Thiên nhiên</button>
+      <% if (saleProducts && saleProducts.length > 0) { %>
+      <button class="section-tab" onclick="switchTab('sale')">🔥 Đang sale</button>
+      <% } %>
+    </div>
+    <!-- Pharma -->
+    <div id="tab-pharma">
+      <% if (pharmaProducts.length > 0) { %>
+      <div class="products-grid">
+        <% pharmaProducts.forEach(p => { %>
+        <a href="/product/<%= p._id %>" class="product-card pharma-card">
+          <div class="card-img" style="position:relative;">
+            <% if(p.images && p.images.length>0){%><img src="<%=p.images[0]%>" alt="<%=p.name%>"><%}else if(p.image){%><img src="<%=p.image%>" alt="<%=p.name%>"><%}else{%><div class="card-img-placeholder blue-placeholder">💊</div><%}%>
+            <%if(!p.inStock){%><span class="stock-badge out">Hết hàng</span><%}else{%><span class="stock-badge in">Còn hàng</span><%}%>
+          </div>
+          <div class="card-body">
+            <h3><%=p.name%></h3>
+            <p><%=p.description.substring(0,80)%>...</p>
+            <div class="card-footer"><span class="price"><%=formatPrice(p.price)%>đ</span><span class="order-link">Đặt hàng →</span></div>
+          </div>
+        </a>
+        <% }); %>
+      </div>
+      <div class="see-all" style="margin-top:24px;"><a href="/pharma">Xem tất cả sản phẩm thuốc →</a></div>
+      <% } else { %>
+      <p style="text-align:center;color:#aaa;padding:40px 0;font-size:14px;">Chưa có sản phẩm. <a href="/admin/products/new" style="color:#378add;">Thêm ngay →</a></p>
+      <% } %>
+    </div>
+    <!-- Nature -->
+    <div id="tab-nature" style="display:none;">
+      <% if (natureProducts.length > 0) { %>
+      <div class="products-grid">
+        <% natureProducts.forEach(p => { %>
+        <a href="/product/<%= p._id %>" class="product-card nature-card">
+          <div class="card-img" style="position:relative;">
+            <%if(p.images&&p.images.length>0){%><img src="<%=p.images[0]%>" alt="<%=p.name%>"><%}else if(p.image){%><img src="<%=p.image%>" alt="<%=p.name%>"><%}else{%><div class="card-img-placeholder green-placeholder">🌿</div><%}%>
+            <%if(!p.inStock){%><span class="stock-badge out">Hết hàng</span><%}else{%><span class="stock-badge in">Còn hàng</span><%}%>
+          </div>
+          <div class="card-body">
+            <h3><%=p.name%></h3>
+            <p><%=p.description.substring(0,80)%>...</p>
+            <div class="card-footer"><span class="price"><%=formatPrice(p.price)%>đ</span><span class="order-link">Đặt hàng →</span></div>
+          </div>
+        </a>
+        <% }); %>
+      </div>
+      <div class="see-all" style="margin-top:24px;"><a href="/nature">Xem tất cả sản phẩm thiên nhiên →</a></div>
+      <% } else { %>
+      <p style="text-align:center;color:#aaa;padding:40px 0;font-size:14px;">Chưa có sản phẩm.</p>
+      <% } %>
+    </div>
+    <!-- Sale -->
+    <% if (saleProducts && saleProducts.length > 0) { %>
+    <div id="tab-sale" style="display:none;">
+      <div class="products-grid">
+        <% saleProducts.forEach(p => { %>
+        <a href="/product/<%= p._id %>" class="product-card <%=p.world==='pharma'?'pharma-card':'nature-card'%>">
+          <div class="card-img" style="position:relative;">
+            <%if(p.images&&p.images.length>0){%><img src="<%=p.images[0]%>" alt="<%=p.name%>"><%}else if(p.image){%><img src="<%=p.image%>" alt="<%=p.name%>"><%}else{%><div class="card-img-placeholder <%=p.world==='pharma'?'blue-placeholder':'green-placeholder'%>"><%=p.world==='pharma'?'💊':'🌿'%></div><%}%>
+            <span class="sale-badge">-<%=Math.round((1-p.price/p.originalPrice)*100)%>%</span>
+          </div>
+          <div class="card-body">
+            <h3><%=p.name%></h3>
+            <p><%=p.description.substring(0,80)%>...</p>
+            <div class="card-footer">
+              <div><span class="price"><%=formatPrice(p.price)%>đ</span><span style="font-size:12px;color:#aaa;text-decoration:line-through;margin-left:6px;"><%= formatPrice(p.originalPrice) %>đ</span></div>
+              <span class="order-link">Đặt hàng →</span>
+            </div>
+          </div>
+        </a>
+        <% }); %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- SYMPTOM CHECKER -->
+<section class="symptom-section">
+  <div class="symptom-inner">
+    <span style="display:inline-block;background:#e6f1fb;color:#185fa5;font-size:11px;font-weight:500;padding:5px 14px;border-radius:20px;margin-bottom:14px;">🔍 Công cụ tư vấn</span>
+    <h2>Không biết cần dùng thuốc gì?</h2>
+    <p>Nhập triệu chứng hoặc tình trạng sức khỏe — VitaGreen sẽ gợi ý sản phẩm phù hợp nhất cho bạn và gia đình. Được hỗ trợ bởi dược sĩ có chuyên môn.</p>
+    <div class="symptom-search">
+      <input type="text" id="symptomInput" placeholder="VD: đau đầu, mất ngủ, huyết áp cao, xương khớp..."/>
+      <button onclick="searchSymptom()">Tìm sản phẩm phù hợp</button>
+    </div>
+    <div class="symptom-tags">
+      <span class="symptom-tag" onclick="setSymptom('mất ngủ')">😴 Mất ngủ</span>
+      <span class="symptom-tag" onclick="setSymptom('huyết áp cao')">🫀 Huyết áp cao</span>
+      <span class="symptom-tag" onclick="setSymptom('xương khớp')">🦴 Xương khớp</span>
+      <span class="symptom-tag" onclick="setSymptom('tiêu hoá kém')">🫃 Tiêu hoá kém</span>
+      <span class="symptom-tag" onclick="setSymptom('mệt mỏi')">⚡ Mệt mỏi</span>
+      <span class="symptom-tag" onclick="setSymptom('đau đầu')">🤕 Đau đầu</span>
+      <span class="symptom-tag" onclick="setSymptom('miễn dịch yếu')">🛡️ Miễn dịch yếu</span>
+      <span class="symptom-tag" onclick="setSymptom('cholesterol')">🩸 Cholesterol cao</span>
+    </div>
+    <div class="symptom-results" id="symptomResults">
+      <div style="border-top:1px solid #e8edf5;padding-top:28px;">
+        <p style="font-size:13px;color:#888;margin-bottom:16px;" id="symptomResultText"></p>
+        <div class="symptom-result-grid" id="symptomResultGrid"></div>
+        <div style="text-align:center;margin-top:20px;"><a href="/lien-he" style="font-size:13px;color:#378add;">Không tìm thấy phù hợp? Liên hệ dược sĩ tư vấn trực tiếp →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner" style="grid-template-columns:2fr 1fr 1fr 1fr;">
+    <div class="footer-col">
+      <h4 style="display:flex;align-items:center;gap:8px;"><img src="/images/pill-icon.svg" style="width:18px;height:18px;filter:brightness(10);">VitaGreen</h4>
+      <p>Thuốc nhập khẩu chính hãng & thực phẩm thiên nhiên cho cả gia đình. Đứng sau mỗi sản phẩm là dược sĩ có chuyên môn và tâm huyết.</p>
+      <div style="margin-top:14px;display:flex;gap:10px;">
+        <a href="https://zalo.me/0987427153" target="_blank" style="background:#0068ff;color:white;font-size:11px;padding:5px 12px;border-radius:20px;font-weight:500;">💬 Zalo</a>
+        <a href="tel:0987427153" style="background:#378add;color:white;font-size:11px;padding:5px 12px;border-radius:20px;font-weight:500;">📞 Gọi ngay</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <p>📞 0987 427 153</p>
+      <p>💬 Zalo: 0987 427 153</p>
+      <p>📍 TP. Hồ Chí Minh</p>
+      <p>⏰ 8:00 – 20:00 mỗi ngày</p>
+    </div>
+    <div class="footer-col">
+      <h4>Giao hàng</h4>
+      <p>✅ Toàn TP. Hồ Chí Minh</p>
+      <p>✅ Toàn tỉnh Đồng Nai</p>
+      <p>🗺️ Khu vực khác: liên hệ</p>
+      <p>⏱️ 2–3 ngày làm việc</p>
+    </div>
+    <div class="footer-col">
+      <h4>Chính sách</h4>
+      <p>🔄 Đổi trả nếu sai sản phẩm</p>
+      <p>🩺 Tư vấn dược sĩ miễn phí</p>
+      <p>💵 COD — thanh toán khi nhận</p>
+      <p>🔒 Bảo mật thông tin</p>
+      <a href="/pharma" style="display:block;margin-top:8px;">Nhà thuốc</a>
+      <a href="/nature">Thiên nhiên</a>
+      <a href="/blog">Blog sức khỏe</a>
+      <a href="/lien-he">Liên hệ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 VitaGreen. Được tư vấn bởi dược sĩ chuyên nghiệp. — Hotline: 0987 427 153</div>
+</footer>
+
+<!-- ZALO BUTTON -->
+<a href="https://zalo.me/0987427153" target="_blank" title="Chat Zalo với VitaGreen"
+  style="position:fixed;bottom:28px;right:28px;z-index:9999;width:56px;height:56px;border-radius:50%;background:#0068ff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,104,255,0.4);transition:transform 0.2s;text-decoration:none;"
+  onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <svg width="56" height="56" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="28" cy="28" r="28" fill="#0068ff"/>
+    <text x="28" y="33" text-anchor="middle" font-size="14" font-weight="700" font-family="Arial,sans-serif" fill="white">Zalo</text>
+  </svg>
+</a>
+<div style="position:fixed;bottom:28px;right:28px;z-index:9998;width:56px;height:56px;border-radius:50%;background:#0068ff;opacity:0.35;animation:zaloPing 2s ease-out infinite;pointer-events:none;"></div>
+<style>@keyframes zaloPing{0%{transform:scale(1);opacity:0.35;}100%{transform:scale(2.2);opacity:0;}}</style>
+
+<script src="/js/main.js"></script>
+<script>
+const panelPharma=document.getElementById('panelPharma'),panelNature=document.getElementById('panelNature'),divider=document.getElementById('splitDivider'),panelsWrap=document.getElementById('panelsWrap');
+if(panelPharma&&divider){
+  panelPharma.addEventListener('mouseenter',()=>{divider.style.left='60%';});
+  panelNature.addEventListener('mouseenter',()=>{divider.style.left='40%';});
+  panelsWrap.addEventListener('mouseleave',()=>{divider.style.left='50%';});
+}
+function switchTab(tab){
+  ['pharma','nature','sale'].forEach(t=>{const el=document.getElementById('tab-'+t);if(el)el.style.display=t===tab?'block':'none';});
+  document.querySelectorAll('.section-tab').forEach(btn=>{btn.classList.toggle('active',btn.textContent.toLowerCase().includes(tab)||(tab==='pharma'&&btn===document.querySelector('.section-tab')));});
+}
+function setSymptom(text){document.getElementById('symptomInput').value=text;searchSymptom();}
+async function searchSymptom(){
+  const q=document.getElementById('symptomInput').value.trim();
+  if(!q)return;
+  const res=await fetch('/api/products/search?q='+encodeURIComponent(q));
+  const products=await res.json();
+  const results=document.getElementById('symptomResults'),grid=document.getElementById('symptomResultGrid'),text=document.getElementById('symptomResultText');
+  results.classList.add('show');
+  if(!products.length){text.textContent='Không tìm thấy sản phẩm phù hợp với "'+q+'". Hãy liên hệ dược sĩ để được tư vấn.';grid.innerHTML='';return;}
+  text.textContent='Tìm thấy '+products.length+' sản phẩm phù hợp với "'+q+'":';
+  grid.innerHTML=products.map(p=>`<a href="/product/${p._id}" style="background:white;border-radius:12px;border:1px solid #e8edf5;padding:14px;display:block;text-decoration:none;" onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'"><div style="font-size:22px;margin-bottom:8px;">${p.world==='pharma'?'💊':'🌿'}</div><div style="font-size:13px;font-weight:600;color:#1a1a2e;margin-bottom:4px;">${p.name}</div><div style="font-size:12px;color:#888;margin-bottom:8px;">${p.description.substring(0,60)}...</div><div style="font-size:14px;font-weight:600;color:${p.world==='pharma'?'#185fa5':'#3b6d11'};">${p.price}đ</div></a>`).join('');
+}
+document.getElementById('symptomInput').addEventListener('keypress',e=>{if(e.key==='Enter')searchSymptom();});
+</script>
+</body>
+</html>

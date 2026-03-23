@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= product.name %> — VitaGreen</title>
+  <link rel="icon" type="image/svg+xml" href="/images/pill-icon.svg">
+  <link rel="stylesheet" href="/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { background: #f8f9fa; }
+
+    /* NAVBAR */
+    .top-nav { background:#1a1a2e; padding:15px 32px; display:flex; justify-content:space-between; align-items:center; }
+    .top-nav a { color:rgba(255,255,255,0.7); font-size:13px; text-decoration:none; }
+    .top-nav a:hover { color:white; }
+    .top-nav .logo { color:white; font-weight:500; font-size:14px; display:flex; align-items:center; gap:8px; }
+    .top-nav .nav-right { display:flex; gap:20px; align-items:center; }
+    .top-nav .order-btn { background:#378add; color:white !important; padding:7px 16px; border-radius:20px; font-size:12px; }
+
+    /* BREADCRUMB */
+    .breadcrumb-bar { background:white; border-bottom:1px solid #eee; padding:12px 0; }
+    .breadcrumb-inner { max-width:1160px; margin:0 auto; padding:0 32px; display:flex; gap:8px; align-items:center; font-size:12px; color:#888; }
+    .breadcrumb-inner a { color:#888; text-decoration:none; } .breadcrumb-inner a:hover { color:#333; }
+    .breadcrumb-inner span { color:#ccc; }
+
+    /* MAIN LAYOUT */
+    .product-page { max-width:1160px; margin:0 auto; padding:36px 32px; }
+    .product-layout { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-bottom:48px; }
+
+    /* LEFT - IMAGES */
+    .product-gallery { position:sticky; top:20px; }
+    .main-img-wrap {
+      background:white; border-radius:16px; border:1px solid #e8edf5;
+      aspect-ratio:1; overflow:hidden; display:flex; align-items:center;
+      justify-content:center; margin-bottom:12px; cursor:zoom-in;
+    }
+    .main-img-wrap img { width:100%; height:100%; object-fit:contain; padding:16px; transition:transform 0.3s; }
+    .main-img-wrap img:hover { transform:scale(1.05); }
+    .main-img-placeholder { font-size:80px; }
+    .thumb-row { display:flex; gap:8px; flex-wrap:wrap; }
+    .thumb { width:70px; height:70px; border-radius:10px; overflow:hidden; border:2px solid #e8edf5; cursor:pointer; transition:border-color 0.2s; background:white; display:flex; align-items:center; justify-content:center; }
+    .thumb:hover { border-color:#aaa; }
+    .thumb.active-thumb { border-color:#378add; }
+    .nature-product .thumb.active-thumb { border-color:#639922; }
+    .thumb img { width:100%; height:100%; object-fit:contain; padding:4px; }
+
+    /* RIGHT - INFO */
+    .product-info { display:flex; flex-direction:column; }
+    .world-badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:5px 14px; border-radius:20px; margin-bottom:16px; width:fit-content; }
+    .badge-pharma { background:#e6f1fb; color:#185fa5; border:1px solid #b5d4f4; }
+    .badge-nature { background:#eaf3de; color:#3b6d11; border:1px solid #c0dd97; }
+
+    .product-title { font-size:26px; font-weight:600; color:#1a1a2e; line-height:1.35; margin-bottom:14px; }
+
+    .tag-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px; }
+    .tag-pill { font-size:11px; padding:4px 10px; border-radius:20px; background:#f0f0f0; color:#555; }
+
+    /* PRICE BLOCK */
+    .price-block { background:white; border-radius:14px; border:1px solid #e8edf5; padding:20px 22px; margin-bottom:20px; }
+    .price-row { display:flex; align-items:baseline; gap:12px; margin-bottom:6px; }
+    .price-main { font-size:32px; font-weight:700; }
+    .price-pharma { color:#185fa5; }
+    .price-nature { color:#3b6d11; }
+    .price-original { font-size:16px; color:#bbb; text-decoration:line-through; }
+    .price-save { font-size:12px; font-weight:500; background:#fcebeb; color:#a32d2d; padding:3px 10px; border-radius:20px; }
+    .stock-row { display:flex; align-items:center; gap:8px; font-size:13px; color:#555; }
+    .stock-dot { width:8px; height:8px; border-radius:50%; }
+    .stock-dot.in { background:#639922; }
+    .stock-dot.out { background:#e24b4a; }
+
+    /* QTY + ORDER */
+    .qty-wrap { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+    .qty-label { font-size:13px; color:#666; }
+    .qty-ctrl { display:flex; align-items:center; gap:0; border:1px solid #dde2ea; border-radius:10px; overflow:hidden; }
+    .qty-btn { width:38px; height:38px; border:none; background:white; font-size:18px; cursor:pointer; color:#333; transition:background 0.15s; }
+    .qty-btn:hover { background:#f0f0f0; }
+    .qty-num { width:44px; text-align:center; font-size:15px; font-weight:500; border:none; border-left:1px solid #dde; border-right:1px solid #dde; height:38px; background:white; }
+
+    .btn-order { width:100%; padding:14px; border-radius:12px; border:none; font-size:15px; font-weight:600; cursor:pointer; font-family:inherit; transition:opacity 0.2s, transform 0.15s; margin-bottom:10px; }
+    .btn-order:hover { opacity:0.9; transform:translateY(-1px); }
+    .btn-order.blue { background:#185fa5; color:white; }
+    .btn-order.green { background:#3b6d11; color:white; }
+    .btn-zalo { width:100%; padding:12px; border-radius:12px; border:1px solid #0068ff; background:white; font-size:14px; font-weight:500; cursor:pointer; font-family:inherit; color:#0068ff; display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; transition:background 0.15s; }
+    .btn-zalo:hover { background:#f0f5ff; }
+
+    /* TRUST MINI */
+    .trust-mini { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+    .trust-mini-item { background:#f8f9fa; border-radius:10px; padding:10px 12px; font-size:12px; color:#555; display:flex; align-items:center; gap:8px; }
+    .trust-mini-item span:first-child { font-size:16px; }
+
+    /* TABS */
+    .product-tabs { background:white; border-radius:16px; border:1px solid #e8edf5; overflow:hidden; }
+    .tab-nav { display:flex; border-bottom:1px solid #f0f0f0; }
+    .tab-nav-btn { flex:1; padding:14px; font-size:13px; font-weight:500; border:none; background:transparent; cursor:pointer; color:#888; font-family:inherit; transition:all 0.2s; border-bottom:2px solid transparent; }
+    .tab-nav-btn.active { color:#1a1a2e; border-bottom-color:#378add; }
+    .nature-product .tab-nav-btn.active { border-bottom-color:#639922; }
+    .tab-body { padding:24px 28px; font-size:14px; line-height:1.9; color:#444; display:none; }
+    .tab-body.active { display:block; }
+    .tab-body p { margin-bottom:10px; }
+    /* FIX: preserve line breaks from admin input */
+    .tab-body-content { white-space: pre-wrap; }
+
+    /* RELATED */
+    .related-section { margin-top:48px; }
+    .related-section h2 { font-size:20px; font-weight:600; margin-bottom:24px; }
+
+    @media(max-width:768px) {
+      .product-layout { grid-template-columns:1fr; }
+      .product-gallery { position:static; }
+    }
+  </style>
+</head>
+<body class="<%= product.world === 'nature' ? 'nature-product' : '' %>">
+
+<!-- NAVBAR -->
+<nav class="top-nav">
+  <a href="/" class="logo"><img src="/images/pill-icon.svg" style="width:20px;height:20px;filter:brightness(10);"> VitaGreen</a>
+  <div class="nav-right">
+    <a href="/pharma">💊 Nhà thuốc</a>
+    <a href="/nature">🌿 Thiên nhiên</a>
+    <a href="/blog">Blog</a>
+    <a href="/ve-chung-toi">Về chúng tôi</a>
+    <a href="/order" class="order-btn">Đặt hàng</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+  <div class="breadcrumb-inner">
+    <a href="/">Trang chủ</a><span>/</span>
+    <a href="/<%= product.world %>"><%= product.world === 'pharma' ? 'Nhà thuốc' : 'Thiên nhiên' %></a><span>/</span>
+    <span style="color:#333;"><%= product.name %></span>
+  </div>
+</div>
+
+<div class="product-page">
+  <div class="product-layout">
+
+    <!-- GALLERY LEFT -->
+    <div class="product-gallery">
+      <div class="main-img-wrap" id="mainImgWrap">
+        <% const allImages = (product.images && product.images.length > 0) ? product.images : (product.image ? [product.image] : []); %>
+        <% if (allImages.length > 0) { %>
+          <img src="<%= allImages[0] %>" alt="<%= product.name %>" id="mainImg">
+        <% } else { %>
+          <div class="main-img-placeholder"><%= product.world === 'pharma' ? '💊' : '🌿' %></div>
+        <% } %>
+      </div>
+      <% if (allImages.length > 1) { %>
+      <div class="thumb-row">
+        <% allImages.forEach((img, i) => { %>
+        <div class="thumb <%= i===0?'active-thumb':'' %>" onclick="switchImg(this, '<%= img %>')">
+          <img src="<%= img %>" alt="<%= product.name %>">
+        </div>
+        <% }); %>
+      </div>
+      <% } %>
+    </div>
+
+    <!-- INFO RIGHT -->
+    <div class="product-info">
+      <span class="world-badge <%= product.world === 'pharma' ? 'badge-pharma' : 'badge-nature' %>">
+        <%= product.world === 'pharma' ? '💊 Nhà thuốc nhập khẩu' : '🌿 Thực phẩm thiên nhiên' %>
+      </span>
+
+      <h1 class="product-title"><%= product.name %></h1>
+
+      <% if (product.tags && product.tags.length) { %>
+      <div class="tag-row">
+        <% product.tags.forEach(t => { %><span class="tag-pill"><%= t %></span><% }); %>
+      </div>
+      <% } %>
+
+      <!-- PRICE BLOCK -->
+      <div class="price-block">
+        <div class="price-row">
+          <span class="price-main <%= product.world==='pharma'?'price-pharma':'price-nature' %>">
+            <%= formatPrice(product.price) %>đ
+          </span>
+          <% if (product.originalPrice && product.originalPrice > product.price) { %>
+          <span class="price-original"><%= formatPrice(product.originalPrice) %>đ</span>
+          <span class="price-save">Tiết kiệm <%= formatPrice(product.originalPrice - product.price) %>đ</span>
+          <% } %>
+        </div>
+        <div class="stock-row">
+          <div class="stock-dot <%= product.inStock ? 'in' : 'out' %>"></div>
+          <span><%= product.inStock ? 'Còn hàng — Giao 2–3 ngày' : 'Tạm hết hàng' %></span>
+        </div>
+      </div>
+
+      <!-- QTY -->
+      <div class="qty-wrap">
+        <span class="qty-label">Số lượng:</span>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <input type="text" class="qty-num" id="qty" value="1" readonly>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      <!-- BUTTONS -->
+      <button class="btn-order <%= product.world==='pharma'?'blue':'green' %>"
+        onclick="addToCartAndOrder('<%= product._id %>', '<%= product.name.replace(/'/g,'') %>', <%= product.price %>)">
+        🛒 Thêm vào giỏ & Đặt hàng
+      </button>
+      <a href="https://zalo.me/0987427153" target="_blank" class="btn-zalo">
+        <svg width="18" height="18" viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#0068ff"/><text x="28" y="33" text-anchor="middle" font-size="14" font-weight="700" font-family="Arial" fill="white">Z</text></svg>
+        Tư vấn qua Zalo — 0987 427 153
+      </a>
+
+      <!-- TRUST MINI -->
+      <div class="trust-mini">
+        <div class="trust-mini-item"><span>✈️</span> Nhập khẩu chính ngạch</div>
+        <div class="trust-mini-item"><span>🩺</span> Dược sĩ kiểm định</div>
+        <div class="trust-mini-item"><span>🔄</span> Đổi trả nếu sai hàng</div>
+        <div class="trust-mini-item"><span>💵</span> COD — trả khi nhận</div>
+      </div>
+    </div>
+
+  </div><!-- end product-layout -->
+
+  <!-- TABS -->
+  <div class="product-tabs">
+    <div class="tab-nav">
+      <button class="tab-nav-btn active" onclick="switchTab('desc', this)">Mô tả sản phẩm</button>
+      <% if (product.ingredients) { %><button class="tab-nav-btn" onclick="switchTab('ingr', this)">Thành phần</button><% } %>
+      <% if (product.usage) { %><button class="tab-nav-btn" onclick="switchTab('use', this)">Hướng dẫn dùng</button><% } %>
+    </div>
+    <div class="tab-body active" id="tab-desc">
+      <div class="tab-body-content"><%= product.description %></div>
+    </div>
+    <% if (product.ingredients) { %>
+    <div class="tab-body" id="tab-ingr">
+      <div class="tab-body-content"><%= product.ingredients %></div>
+    </div>
+    <% } %>
+    <% if (product.usage) { %>
+    <div class="tab-body" id="tab-use">
+      <div class="tab-body-content"><%= product.usage %></div>
+    </div>
+    <% } %>
+  </div>
+
+  <!-- RELATED -->
+  <% if (related.length > 0) { %>
+  <div class="related-section">
+    <h2>Sản phẩm liên quan</h2>
+    <div class="products-grid">
+      <% related.forEach(p => { %>
+      <a href="/product/<%= p._id %>" class="product-card <%= p.world==='pharma'?'pharma-card':'nature-card' %>">
+        <div class="card-img">
+          <% const pImg = (p.images&&p.images.length>0)?p.images[0]:p.image; %>
+          <% if(pImg){%><img src="<%= pImg %>" alt="<%= p.name %>"><%}else{%><div class="card-img-placeholder <%= p.world==='pharma'?'blue-placeholder':'green-placeholder'%>"><%= p.world==='pharma'?'💊':'🌿'%></div><%}%>
+        </div>
+        <div class="card-body">
+          <h3><%= p.name %></h3>
+          <div class="card-footer">
+            <span class="price"><%= formatPrice(p.price) %>đ</span>
+          </div>
+        </div>
+      </a>
+      <% }); %>
+    </div>
+  </div>
+  <% } %>
+</div>
+
+<%- include('./partials/footer') %>
+
+<script>
+let qty = 1;
+function changeQty(d) {
+  qty = Math.max(1, qty + d);
+  document.getElementById('qty').value = qty;
+}
+function switchImg(el, src) {
+  document.getElementById('mainImg').src = src;
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active-thumb'));
+  el.classList.add('active-thumb');
+}
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-body').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+function addToCartAndOrder(id, name, price) {
+  let cart = JSON.parse(localStorage.getItem('hc_cart') || '[]');
+  const existing = cart.find(i => i.id === id);
+  if (existing) existing.qty += qty;
+  else cart.push({ id, name, price, qty });
+  localStorage.setItem('hc_cart', JSON.stringify(cart));
+  window.location.href = '/order';
+}
+</script>
+</body>
+</html>

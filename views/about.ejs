@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Về chúng tôi — VitaGreen</title>
+  <link rel="icon" type="image/svg+xml" href="/images/pill-icon.svg">
+  <link rel="stylesheet" href="/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    .about-hero { background: linear-gradient(135deg, #0b1e3a 0%, #0d2208 100%); padding: 80px 0 64px; color: white; text-align: center; }
+    .about-hero h1 { font-size: 38px; font-weight: 600; margin-bottom: 14px; }
+    .about-hero p { font-size: 15px; color: rgba(255,255,255,0.7); max-width: 580px; margin: 0 auto; line-height: 1.85; }
+
+    .about-wrap { max-width: 1060px; margin: 0 auto; padding: 0 32px; }
+
+    /* STORY */
+    .story-section { padding: 80px 0; }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .story-visual { position: relative; }
+    .story-visual svg { width: 100%; border-radius: 20px; }
+    .story-text h2 { font-size: 28px; font-weight: 600; color: #1a1a2e; margin-bottom: 18px; line-height: 1.35; }
+    .story-text p { font-size: 14px; color: #555; line-height: 1.95; margin-bottom: 14px; }
+    .story-highlight { background: #f0f6ea; border-left: 4px solid #639922; border-radius: 0 10px 10px 0; padding: 16px 20px; font-size: 14px; color: #265e10; line-height: 1.75; margin-top: 20px; font-style: italic; }
+
+    /* TEAM */
+    .team-section { padding: 0 0 80px; }
+    .team-section h2 { font-size: 28px; font-weight: 600; text-align: center; margin-bottom: 48px; }
+    .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .team-card { background: white; border-radius: 20px; border: 1px solid #e8edf5; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+    .team-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+    .team-portrait { height: 280px; display: flex; align-items: center; justify-content: center; }
+    .team-info { padding: 24px 28px 28px; }
+    .team-role { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; display: inline-block; }
+    .role-pharma { background: #e6f1fb; color: #185fa5; }
+    .role-biz { background: #eaf3de; color: #3b6d11; }
+    .team-info h3 { font-size: 20px; font-weight: 600; color: #1a1a2e; margin-bottom: 8px; }
+    .team-info p { font-size: 13px; color: #666; line-height: 1.8; }
+    .team-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .team-tag { font-size: 11px; padding: 4px 10px; border-radius: 20px; background: #f8f9fa; color: #555; border: 1px solid #e8edf5; }
+
+    /* COMMITMENTS */
+    .commit-section { background: #f8f9fa; padding: 80px 0; }
+    .commit-inner { max-width: 1060px; margin: 0 auto; padding: 0 32px; }
+    .commit-inner h2 { font-size: 28px; font-weight: 600; text-align: center; margin-bottom: 48px; }
+    .commit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .commit-card { background: white; border-radius: 16px; padding: 28px 24px; border: 1px solid #e8edf5; text-align: center; transition: transform 0.2s; }
+    .commit-card:hover { transform: translateY(-4px); }
+    .commit-icon { font-size: 36px; margin-bottom: 14px; }
+    .commit-card h3 { font-size: 15px; font-weight: 600; color: #1a1a2e; margin-bottom: 8px; }
+    .commit-card p { font-size: 13px; color: #666; line-height: 1.75; }
+
+    /* REVIEWS */
+    .reviews-section { padding: 80px 0; }
+    .reviews-inner { max-width: 1060px; margin: 0 auto; padding: 0 32px; }
+    .reviews-inner h2 { font-size: 28px; font-weight: 600; text-align: center; margin-bottom: 8px; }
+    .reviews-inner > p { text-align: center; font-size: 14px; color: #888; margin-bottom: 48px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .review-card { background: white; border-radius: 16px; border: 1px solid #e8edf5; padding: 24px; }
+    .review-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .review-avatar { width: 48px; height: 48px; border-radius: 50%; overflow: hidden; background: #f0f5fb; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; color: #185fa5; }
+    .review-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .review-name { font-size: 14px; font-weight: 600; color: #1a1a2e; }
+    .review-product { font-size: 11px; color: #888; margin-top: 2px; }
+    .stars { color: #f0a500; font-size: 14px; margin-bottom: 10px; }
+    .review-text { font-size: 13px; color: #555; line-height: 1.8; font-style: italic; }
+    .review-date { font-size: 11px; color: #aaa; margin-top: 12px; }
+
+    .empty-reviews { text-align: center; padding: 60px 0; color: #aaa; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div style="background:#0b1e3a; padding:18px 32px; display:flex; justify-content:space-between; align-items:center;">
+  <a href="/" style="color:rgba(255,255,255,0.7);font-size:13px;display:flex;align-items:center;gap:8px;">
+    <img src="/images/pill-icon.svg" style="width:18px;height:18px;filter:brightness(10);"> VitaGreen
+  </a>
+  <div style="display:flex;gap:20px;">
+    <a href="/pharma" style="color:rgba(255,255,255,0.65);font-size:13px;">Nhà thuốc</a>
+    <a href="/nature" style="color:rgba(255,255,255,0.65);font-size:13px;">Thiên nhiên</a>
+    <a href="/blog" style="color:rgba(255,255,255,0.65);font-size:13px;">Blog</a>
+    <a href="/lien-he" style="color:rgba(255,255,255,0.65);font-size:13px;">Liên hệ</a>
+  </div>
+</div>
+
+<div class="about-hero">
+  <h1>Về VitaGreen</h1>
+  <p>Một gia đình, một tâm huyết — mang những sản phẩm tốt nhất từ khắp nơi trên thế giới về tay người Việt, với sự đảm bảo của chuyên môn dược học và trái tim của người thân.</p>
+</div>
+
+<div class="about-wrap">
+
+  <!-- STORY -->
+  <section class="story-section">
+    <div class="story-grid">
+      <!-- SVG Illustration: globe + pharmacy + family -->
+      <div class="story-visual">
+        <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background -->
+          <rect width="480" height="360" fill="#f0f5fb" rx="20"/>
+
+          <!-- Globe -->
+          <circle cx="140" cy="130" r="85" fill="#e6f1fb" stroke="#b5d4f4" stroke-width="2"/>
+          <ellipse cx="140" cy="130" rx="85" ry="38" fill="none" stroke="#b5d4f4" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <ellipse cx="140" cy="130" rx="38" ry="85" fill="none" stroke="#b5d4f4" stroke-width="1.2"/>
+          <line x1="55" y1="130" x2="225" y2="130" stroke="#b5d4f4" stroke-width="1"/>
+          <line x1="140" y1="45" x2="140" y2="215" stroke="#b5d4f4" stroke-width="1"/>
+          <!-- continents simplified -->
+          <path d="M90,95 Q105,85 125,90 Q135,95 128,108 Q118,115 105,110 Z" fill="#5dcaa5" opacity="0.6"/>
+          <path d="M148,88 Q165,80 178,88 Q185,100 175,110 Q162,115 152,105 Z" fill="#5dcaa5" opacity="0.6"/>
+          <path d="M95,130 Q110,125 120,135 Q122,148 108,150 Q96,148 93,138 Z" fill="#5dcaa5" opacity="0.5"/>
+          <path d="M155,128 Q172,122 182,132 Q186,145 172,150 Q158,150 155,138 Z" fill="#5dcaa5" opacity="0.55"/>
+          <!-- USA marker -->
+          <circle cx="100" cy="100" r="5" fill="#e24b4a"/>
+          <line x1="100" y1="95" x2="100" y2="75" stroke="#e24b4a" stroke-width="1.5"/>
+          <rect x="88" y="65" width="24" height="12" rx="3" fill="#e24b4a"/>
+          <text x="100" y="74" text-anchor="middle" font-size="7" fill="white" font-family="Arial" font-weight="600">USA</text>
+          <!-- VN marker -->
+          <circle cx="178" cy="130" r="5" fill="#378add"/>
+          <line x1="178" y1="125" x2="178" y2="105" stroke="#378add" stroke-width="1.5"/>
+          <rect x="166" y="95" width="24" height="12" rx="3" fill="#378add"/>
+          <text x="178" y="104" text-anchor="middle" font-size="7" fill="white" font-family="Arial" font-weight="600">VN</text>
+          <!-- flight path -->
+          <path d="M104,78 Q140,50 175,98" fill="none" stroke="#378add" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <!-- airplane -->
+          <g transform="translate(140,60) rotate(-30)">
+            <path d="M0,-5 L8,2 L0,0 L-8,2 Z" fill="#185fa5"/>
+            <path d="M-3,1 L-6,5 L0,3 L6,5 L3,1 Z" fill="#185fa5"/>
+          </g>
+
+          <!-- Pill box floating -->
+          <rect x="260" y="40" width="80" height="50" rx="8" fill="white" stroke="#b5d4f4" stroke-width="1.5"/>
+          <rect x="260" y="40" width="80" height="16" rx="8" fill="#378add"/>
+          <text x="300" y="52" text-anchor="middle" font-size="9" fill="white" font-family="Arial" font-weight="600">VITAGREEN</text>
+          <rect x="270" y="63" width="14" height="18" rx="3" fill="#378add" opacity="0.6"/>
+          <rect x="288" y="65" width="14" height="16" rx="3" fill="#5dcaa5" opacity="0.6"/>
+          <rect x="306" y="63" width="14" height="18" rx="3" fill="#7f77dd" opacity="0.6"/>
+          <rect x="324" y="65" width="10" height="16" rx="3" fill="#d85a30" opacity="0.6"/>
+
+          <!-- Leaf / nature element -->
+          <path d="M350,100 Q380,70 400,90 Q390,120 360,125 Q345,115 350,100 Z" fill="#c0dd97" stroke="#639922" stroke-width="1.5"/>
+          <path d="M350,100 Q375,105 400,90" fill="none" stroke="#639922" stroke-width="1"/>
+          <path d="M355,108 Q370,112 385,105" fill="none" stroke="#639922" stroke-width="0.8"/>
+          <!-- turmeric root -->
+          <ellipse cx="375" cy="140" rx="22" ry="10" fill="#ef9f27" opacity="0.85"/>
+          <ellipse cx="375" cy="140" rx="12" ry="5" fill="#fac775" opacity="0.7"/>
+          <ellipse cx="358" cy="143" rx="10" ry="5" fill="#ba7517" opacity="0.8"/>
+          <ellipse cx="392" cy="142" rx="8" ry="4" fill="#ef9f27" opacity="0.7"/>
+
+          <!-- Heart with cross (health) -->
+          <path d="M290,190 Q290,175 305,175 Q320,175 320,190 Q320,210 290,225 Q260,210 260,190 Q260,175 275,175 Q290,175 290,190 Z" fill="#ffebeb" stroke="#e24b4a" stroke-width="1.5"/>
+          <line x1="290" y1="188" x2="290" y2="208" stroke="#e24b4a" stroke-width="2.5"/>
+          <line x1="280" y1="198" x2="300" y2="198" stroke="#e24b4a" stroke-width="2.5"/>
+
+          <!-- Stars / sparkles -->
+          <text x="240" y="80" font-size="14" fill="#fac775" opacity="0.8">✦</text>
+          <text x="420" y="60" font-size="10" fill="#fac775" opacity="0.7">✦</text>
+          <text x="210" y="200" font-size="10" fill="#b5d4f4" opacity="0.8">✦</text>
+          <text x="440" y="180" font-size="14" fill="#c0dd97" opacity="0.7">✦</text>
+
+          <!-- Bottom caption -->
+          <rect x="40" y="280" width="400" height="50" rx="12" fill="white" opacity="0.8"/>
+          <text x="240" y="300" text-anchor="middle" font-size="11" fill="#1a1a2e" font-family="Arial" font-weight="600">Từ Mỹ về Việt Nam</text>
+          <text x="240" y="316" text-anchor="middle" font-size="10" fill="#666" font-family="Arial">Thuốc chuẩn quốc tế · Thực phẩm thiên nhiên · Tư vấn dược sĩ</text>
+        </svg>
+      </div>
+
+      <div class="story-text">
+        <h2>Từ trái tim một gia đình,<br>đến sức khỏe mọi nhà</h2>
+        <p>VitaGreen ra đời từ một câu chuyện rất đỗi giản dị — dì Hồ Thị Nguyệt, dược sĩ với hơn 20 năm kinh nghiệm đang công tác tại Mỹ, và chị Hồ Thị Vinh, người phụ nữ luôn trăn trở về chất lượng thuốc và thực phẩm chức năng đang bán tràn lan tại Việt Nam.</p>
+        <p>Hai chị em nhận ra một điều: người Việt hoàn toàn xứng đáng được dùng những sản phẩm tốt nhất — thuốc nhập khẩu được kiểm định nghiêm ngặt, thực phẩm thiên nhiên nguyên chất không tạp chất. Và với chuyên môn dược học cùng nguồn hàng tin cậy từ Mỹ, họ quyết định biến điều đó thành hiện thực.</p>
+        <div class="story-highlight">
+          "Chúng tôi không bán thuốc — chúng tôi mang đến sự an tâm. Mỗi sản phẩm đến tay bạn đều đã qua đôi mắt của một dược sĩ, không phải chỉ của một người bán hàng."
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team-section">
+    <h2>Đội ngũ VitaGreen</h2>
+    <div class="team-grid">
+
+      <!-- DÌ NGUYỆT - 45 tuổi, dược sĩ -->
+      <div class="team-card">
+        <div class="team-portrait" style="background: linear-gradient(135deg, #e6f1fb, #b5d4f4);">
+          <svg viewBox="0 0 200 260" width="160" height="208" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background circle -->
+            <circle cx="100" cy="200" r="110" fill="#d0e8ff" opacity="0.4"/>
+            <!-- Lab coat body -->
+            <rect x="42" y="155" width="116" height="115" rx="10" fill="white"/>
+            <rect x="42" y="155" width="116" height="20" rx="4" fill="#f0f5fb"/>
+            <!-- Collar -->
+            <path d="M80,155 L100,185 L120,155" fill="none" stroke="#c0d8f0" stroke-width="2"/>
+            <!-- Shirt under -->
+            <rect x="85" y="155" width="30" height="30" rx="2" fill="#e6f1fb"/>
+            <!-- Stethoscope -->
+            <path d="M70,170 Q60,185 65,200 Q70,215 80,212" fill="none" stroke="#378add" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="80" cy="213" r="5" fill="#378add"/>
+            <!-- Name tag -->
+            <rect x="108" y="170" width="36" height="22" rx="3" fill="#e6f1fb" stroke="#b5d4f4" stroke-width="1"/>
+            <text x="126" y="180" text-anchor="middle" font-size="6" fill="#185fa5" font-family="Arial" font-weight="600">DS. NGUYỆT</text>
+            <text x="126" y="188" text-anchor="middle" font-size="5" fill="#378add" font-family="Arial">Pharmacist</text>
+            <!-- Pocket -->
+            <rect x="50" y="178" width="22" height="28" rx="3" fill="#e6f1fb" stroke="#c0d8f0" stroke-width="1"/>
+            <rect x="54" y="183" width="4" height="14" rx="1" fill="#378add" opacity="0.7"/>
+            <rect x="60" y="186" width="4" height="11" rx="1" fill="#5dcaa5" opacity="0.7"/>
+            <rect x="66" y="184" width="3" height="13" rx="1" fill="#7f77dd" opacity="0.6"/>
+            <!-- Neck -->
+            <rect x="88" y="128" width="24" height="32" rx="8" fill="#f5c8a0"/>
+            <!-- Head - mature woman 45 -->
+            <ellipse cx="100" cy="108" rx="38" ry="42" fill="#f5c8a0"/>
+            <!-- Hair - shoulder length, slight grey streaks -->
+            <path d="M62,100 Q58,70 70,55 Q82,42 100,40 Q118,42 130,55 Q142,70 138,100" fill="#3a2010"/>
+            <path d="M62,100 Q58,115 62,130 Q66,140 70,142" fill="#3a2010"/>
+            <path d="M138,100 Q142,115 138,130 Q134,140 130,142" fill="#3a2010"/>
+            <!-- Grey streaks -->
+            <path d="M68,65 Q72,80 70,95" fill="none" stroke="#aaa" stroke-width="2" opacity="0.6"/>
+            <path d="M128,68 Q126,82 128,96" fill="none" stroke="#aaa" stroke-width="2" opacity="0.6"/>
+            <!-- Face features -->
+            <ellipse cx="87" cy="108" rx="5" ry="6" fill="white"/>
+            <ellipse cx="113" cy="108" rx="5" ry="6" fill="white"/>
+            <circle cx="87" cy="109" r="3.5" fill="#4a3020"/>
+            <circle cx="113" cy="109" r="3.5" fill="#4a3020"/>
+            <circle cx="88" cy="108" r="1" fill="white"/>
+            <circle cx="114" cy="108" r="1" fill="white"/>
+            <!-- Slight smile lines (mature) -->
+            <path d="M80,108 Q79,112 81,114" fill="none" stroke="#d4a080" stroke-width="0.8"/>
+            <path d="M120,108 Q121,112 119,114" fill="none" stroke="#d4a080" stroke-width="0.8"/>
+            <!-- Nose -->
+            <path d="M98,112 Q100,117 102,112" fill="none" stroke="#d4a080" stroke-width="1.2"/>
+            <!-- Smile -->
+            <path d="M91,122 Q100,130 109,122" fill="none" stroke="#c07050" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Eyebrows - thicker, mature -->
+            <path d="M82,100 Q87,97 92,100" fill="none" stroke="#3a2010" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M108,100 Q113,97 118,100" fill="none" stroke="#3a2010" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Glasses -->
+            <rect x="80" y="103" width="16" height="11" rx="5" fill="none" stroke="#185fa5" stroke-width="1.5"/>
+            <rect x="104" y="103" width="16" height="11" rx="5" fill="none" stroke="#185fa5" stroke-width="1.5"/>
+            <line x1="96" y1="108" x2="104" y2="108" stroke="#185fa5" stroke-width="1.5"/>
+            <line x1="64" y1="107" x2="80" y2="107" stroke="#185fa5" stroke-width="1.2"/>
+            <line x1="120" y1="107" x2="136" y2="107" stroke="#185fa5" stroke-width="1.2"/>
+            <!-- Earrings -->
+            <circle cx="62" cy="112" r="3" fill="#fac775"/>
+            <circle cx="138" cy="112" r="3" fill="#fac775"/>
+            <!-- Arms -->
+            <rect x="28" y="165" width="18" height="70" rx="9" fill="white"/>
+            <rect x="154" y="165" width="18" height="70" rx="9" fill="white"/>
+            <!-- Hands -->
+            <ellipse cx="37" cy="240" rx="12" ry="9" fill="#f5c8a0"/>
+            <ellipse cx="163" cy="240" rx="12" ry="9" fill="#f5c8a0"/>
+          </svg>
+        </div>
+        <div class="team-info">
+          <span class="team-role role-pharma">💊 Dược sĩ chuyên môn</span>
+          <h3>DS. Hồ Thị Nguyệt</h3>
+          <p>Dược sĩ với hơn <strong>20 năm kinh nghiệm</strong> trong ngành dược, hiện đang công tác tại Hoa Kỳ. Chịu trách nhiệm kiểm định chất lượng, lựa chọn và tư vấn toàn bộ danh mục sản phẩm của VitaGreen.</p>
+          <div class="team-tags">
+            <span class="team-tag">20+ năm kinh nghiệm</span>
+            <span class="team-tag">Dược sĩ tại Mỹ</span>
+            <span class="team-tag">Kiểm định sản phẩm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHỊ VINH - 30 tuổi -->
+      <div class="team-card">
+        <div class="team-portrait" style="background: linear-gradient(135deg, #eaf3de, #c0dd97);">
+          <svg viewBox="0 0 200 260" width="160" height="208" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background -->
+            <circle cx="100" cy="200" r="110" fill="#d0eebc" opacity="0.35"/>
+            <!-- Blazer body -->
+            <rect x="44" y="155" width="112" height="115" rx="10" fill="#265e10"/>
+            <rect x="44" y="155" width="112" height="20" rx="4" fill="#1d4a0a"/>
+            <!-- Collar / shirt -->
+            <path d="M82,155 L100,182 L118,155" fill="none" stroke="#4a9020" stroke-width="2"/>
+            <rect x="87" y="155" width="26" height="28" rx="2" fill="white"/>
+            <!-- Blazer lapels -->
+            <path d="M82,155 L70,175 L80,210" fill="#1d4a0a"/>
+            <path d="M118,155 L130,175 L120,210" fill="#1d4a0a"/>
+            <!-- Buttons -->
+            <circle cx="100" cy="192" r="3" fill="#4a9020"/>
+            <circle cx="100" cy="205" r="3" fill="#4a9020"/>
+            <circle cx="100" cy="218" r="3" fill="#4a9020"/>
+            <!-- VitaGreen badge -->
+            <rect x="108" y="168" width="32" height="18" rx="3" fill="#eaf3de" stroke="#639922" stroke-width="1"/>
+            <text x="124" y="177" text-anchor="middle" font-size="5.5" fill="#265e10" font-family="Arial" font-weight="700">VitaGreen</text>
+            <text x="124" y="183" text-anchor="middle" font-size="4.5" fill="#639922" font-family="Arial">Founder</text>
+            <!-- Neck -->
+            <rect x="88" y="128" width="24" height="30" rx="8" fill="#f5c8a0"/>
+            <!-- Head - young woman 30 -->
+            <ellipse cx="100" cy="105" rx="36" ry="40" fill="#f5c8a0"/>
+            <!-- Hair - long, dark, sleek -->
+            <path d="M64,98 Q60,68 72,52 Q84,38 100,36 Q116,38 128,52 Q140,68 136,98" fill="#1a0a04"/>
+            <path d="M64,98 Q58,118 60,138 Q62,152 66,158" fill="#1a0a04"/>
+            <path d="M136,98 Q142,118 140,138 Q138,152 134,158" fill="#1a0a04"/>
+            <!-- Hair shine -->
+            <path d="M76,55 Q80,75 78,95" fill="none" stroke="#4a2010" stroke-width="2" opacity="0.4"/>
+            <!-- Face -->
+            <ellipse cx="87" cy="105" rx="5" ry="5.5" fill="white"/>
+            <ellipse cx="113" cy="105" rx="5" ry="5.5" fill="white"/>
+            <circle cx="87" cy="106" r="3.5" fill="#2a1510"/>
+            <circle cx="113" cy="106" r="3.5" fill="#2a1510"/>
+            <circle cx="88" cy="105" r="1" fill="white"/>
+            <circle cx="114" cy="105" r="1" fill="white"/>
+            <!-- Nose -->
+            <path d="M98,110 Q100,115 102,110" fill="none" stroke="#d4a080" stroke-width="1.2"/>
+            <!-- Bright smile - younger -->
+            <path d="M90,120 Q100,129 110,120" fill="none" stroke="#c07050" stroke-width="2" stroke-linecap="round"/>
+            <!-- Eyebrows - neat, arched -->
+            <path d="M82,97 Q87,94 92,97" fill="none" stroke="#1a0a04" stroke-width="2" stroke-linecap="round"/>
+            <path d="M108,97 Q113,94 118,97" fill="none" stroke="#1a0a04" stroke-width="2" stroke-linecap="round"/>
+            <!-- Blush -->
+            <ellipse cx="78" cy="114" rx="7" ry="4" fill="#ffb0a0" opacity="0.3"/>
+            <ellipse cx="122" cy="114" rx="7" ry="4" fill="#ffb0a0" opacity="0.3"/>
+            <!-- Small earrings -->
+            <circle cx="63" cy="108" r="3.5" fill="#639922"/>
+            <circle cx="63" cy="108" r="1.5" fill="#c0dd97"/>
+            <circle cx="137" cy="108" r="3.5" fill="#639922"/>
+            <circle cx="137" cy="108" r="1.5" fill="#c0dd97"/>
+            <!-- Arms -->
+            <rect x="28" y="165" width="18" height="70" rx="9" fill="#265e10"/>
+            <rect x="154" y="165" width="18" height="70" rx="9" fill="#265e10"/>
+            <!-- Hands holding tablet -->
+            <ellipse cx="37" cy="240" rx="12" ry="9" fill="#f5c8a0"/>
+            <ellipse cx="163" cy="240" rx="12" ry="9" fill="#f5c8a0"/>
+            <!-- Tablet in hands -->
+            <rect x="62" cy="225" x="62" y="225" width="76" height="46" rx="6" fill="#1a1a2e"/>
+            <rect x="65" y="228" width="70" height="40" rx="4" fill="#0e2a50"/>
+            <rect x="68" y="231" width="64" height="8" rx="2" fill="#378add" opacity="0.5"/>
+            <rect x="68" y="242" width="45" height="3" rx="1" fill="#5dcaa5" opacity="0.5"/>
+            <rect x="68" y="248" width="32" height="3" rx="1" fill="#5dcaa5" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="team-info">
+          <span class="team-role role-biz">🌿 Nhà sáng lập</span>
+          <h3>Hồ Thị Vinh</h3>
+          <p>Nhà sáng lập và điều hành VitaGreen. Với tầm nhìn rõ ràng về chất lượng sản phẩm và niềm tin rằng người Việt xứng đáng được dùng hàng tốt, chị đã đầu tư xây dựng VitaGreen từ những ngày đầu.</p>
+          <div class="team-tags">
+            <span class="team-tag">Nhà sáng lập</span>
+            <span class="team-tag">Vận hành & phát triển</span>
+            <span class="team-tag">Nhập khẩu trực tiếp</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div><!-- end about-wrap -->
+
+<!-- COMMITMENTS -->
+<section class="commit-section">
+  <div class="commit-inner">
+    <h2>Cam kết của VitaGreen</h2>
+    <div class="commit-grid">
+      <div class="commit-card">
+        <div class="commit-icon">🔬</div>
+        <h3>Chất lượng kiểm định</h3>
+        <p>Mọi sản phẩm đều được dược sĩ kiểm định trước khi nhập về. Không bán hàng không rõ nguồn gốc, không nhập hàng chưa qua kiểm định.</p>
+      </div>
+      <div class="commit-card">
+        <div class="commit-icon">🩺</div>
+        <h3>Tư vấn thật tâm</h3>
+        <p>Chúng tôi tư vấn dựa trên nhu cầu thực của bạn, không vì doanh số. Nếu sản phẩm không phù hợp, chúng tôi sẽ nói thẳng.</p>
+      </div>
+      <div class="commit-card">
+        <div class="commit-icon">🔄</div>
+        <h3>Đổi trả minh bạch</h3>
+        <p>Nếu nhận sai sản phẩm hoặc sản phẩm không đúng mô tả, chúng tôi cam kết đổi trả ngay, không gây khó dễ.</p>
+      </div>
+      <div class="commit-card">
+        <div class="commit-icon">💵</div>
+        <h3>Thanh toán an toàn</h3>
+        <p>Thanh toán khi nhận hàng (COD) — bạn kiểm tra sản phẩm trước, hài lòng mới trả tiền. Không yêu cầu đặt cọc.</p>
+      </div>
+      <div class="commit-card">
+        <div class="commit-icon">🚚</div>
+        <h3>Giao hàng tận nơi</h3>
+        <p>Giao hàng toàn TP.HCM và tỉnh Đồng Nai trong 2–3 ngày làm việc. Khu vực khác liên hệ để trao đổi thêm.</p>
+      </div>
+      <div class="commit-card">
+        <div class="commit-icon">🔒</div>
+        <h3>Bảo mật thông tin</h3>
+        <p>Thông tin cá nhân của bạn được bảo mật tuyệt đối, không chia sẻ cho bên thứ ba dưới bất kỳ hình thức nào.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="reviews-inner">
+    <h2>Khách hàng nói gì về VitaGreen?</h2>
+    <p>Những phản hồi thật từ những khách hàng đã tin tưởng và sử dụng sản phẩm</p>
+
+    <% if (reviews && reviews.length > 0) { %>
+    <div class="reviews-grid">
+      <% reviews.forEach(r => { %>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar">
+            <% if (r.avatar) { %>
+              <img src="<%= r.avatar %>" alt="<%= r.customerName %>">
+            <% } else { %>
+              <%= r.customerName.charAt(0).toUpperCase() %>
+            <% } %>
+          </div>
+          <div>
+            <div class="review-name"><%= r.customerName %></div>
+            <% if (r.productBought) { %>
+            <div class="review-product">Đã mua: <%= r.productBought %></div>
+            <% } %>
+          </div>
+        </div>
+        <div class="stars">
+          <% for(let i=0;i<r.stars;i++){ %>★<% } %><% for(let i=r.stars;i<5;i++){ %><span style="color:#ddd;">★</span><% } %>
+        </div>
+        <div class="review-text">"<%= r.content %>"</div>
+        <div class="review-date"><%= new Date(r.createdAt).toLocaleDateString('vi-VN') %></div>
+      </div>
+      <% }); %>
+    </div>
+    <% } else { %>
+    <div class="empty-reviews">
+      <div style="font-size:48px;margin-bottom:12px;">💬</div>
+      <p style="font-size:14px;">Chưa có đánh giá nào. <a href="/admin/reviews/new" style="color:#378add;">Thêm review từ admin →</a></p>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:#0b1e3a;padding:64px 0;text-align:center;">
+  <div style="max-width:560px;margin:0 auto;padding:0 32px;">
+    <h2 style="font-size:26px;font-weight:600;color:white;margin-bottom:12px;">Sẵn sàng bắt đầu hành trình sức khỏe?</h2>
+    <p style="font-size:14px;color:rgba(255,255,255,0.65);margin-bottom:28px;line-height:1.8;">Hãy để đội ngũ VitaGreen đồng hành cùng bạn — từ việc chọn đúng sản phẩm đến tận tay bạn.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="/pharma" style="background:#378add;color:white;padding:12px 28px;border-radius:8px;font-size:14px;font-weight:500;">💊 Xem nhà thuốc</a>
+      <a href="/nature" style="background:#4a8a1a;color:white;padding:12px 28px;border-radius:8px;font-size:14px;font-weight:500;">🌿 Xem thiên nhiên</a>
+      <a href="https://zalo.me/0987427153" target="_blank" style="background:rgba(255,255,255,0.12);color:white;padding:12px 28px;border-radius:8px;font-size:14px;font-weight:500;border:1px solid rgba(255,255,255,0.25);">💬 Chat Zalo</a>
+    </div>
+  </div>
+</section>
+
+<%- include('./partials/footer') %>
+</body>
+</html>

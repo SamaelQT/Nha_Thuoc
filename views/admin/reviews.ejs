@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><title>Quản lý Review</title>
+  <link rel="icon" type="image/svg+xml" href="/images/doctor-icon.svg">
+  <link rel="stylesheet" href="/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="admin-wrap">
+  <aside class="admin-sidebar">
+    <div class="logo" style="display:flex;align-items:center;gap:8px;"><img src="/images/doctor-icon.svg" style="width:26px;height:26px;filter:brightness(10);">VitaGreen Admin</div>
+    <nav>
+      <a href="/admin">📊 Dashboard</a>
+      <a href="/admin/products">💊 Sản phẩm</a>
+      <a href="/admin/orders">📦 Đơn hàng</a>
+      <a href="/admin/blogs">📝 Blog</a>
+      <a href="/admin/reviews" class="active">⭐ Review</a>
+      <a href="/" target="_blank">🌐 Xem website</a>
+      <a href="/admin/logout" style="color:#e24b4a;">🚪 Đăng xuất</a>
+    </nav>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-header" style="display:flex;justify-content:space-between;align-items:center;">
+      <h1>Review khách hàng (<%= reviews.length %>)</h1>
+      <a href="/admin/reviews/new" class="btn btn-primary">+ Thêm review</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Khách hàng</th><th>Sản phẩm đã mua</th><th>Đánh giá</th><th>Nội dung</th><th>Trạng thái</th><th>Ngày</th><th>Thao tác</th></tr></thead>
+        <tbody>
+          <% reviews.forEach(r => { %>
+          <tr>
+            <td><strong><%= r.customerName %></strong></td>
+            <td style="font-size:12px;color:#888;"><%= r.productBought || '—' %></td>
+            <td style="color:#f0a500;letter-spacing:2px;"><%= '★'.repeat(r.stars) %><span style="color:#ddd;"><%= '★'.repeat(5-r.stars) %></span></td>
+            <td style="font-size:12px;max-width:200px;color:#555;">"<%= r.content.substring(0,80) %>..."</td>
+            <td><span class="badge <%= r.published?'badge-success':'badge-danger' %>"><%= r.published?'Hiển thị':'Ẩn' %></span></td>
+            <td style="font-size:12px;"><%= new Date(r.createdAt).toLocaleDateString('vi-VN') %></td>
+            <td style="display:flex;gap:8px;">
+              <a href="/admin/reviews/edit/<%= r._id %>" class="btn btn-sm btn-primary">Sửa</a>
+              <form method="POST" action="/admin/reviews/delete/<%= r._id %>" onsubmit="return confirm('Xóa review này?')">
+                <button class="btn btn-sm btn-danger">Xóa</button>
+              </form>
+            </td>
+          </tr>
+          <% }); %>
+          <% if (!reviews.length) { %>
+          <tr><td colspan="7" style="text-align:center;color:#aaa;padding:32px;">Chưa có review nào. <a href="/admin/reviews/new" style="color:#378add;">Thêm ngay →</a></td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

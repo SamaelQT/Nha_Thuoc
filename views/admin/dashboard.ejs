@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><title>Admin Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="/images/doctor-icon.svg">
+  <link rel="stylesheet" href="/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="admin-wrap">
+  <aside class="admin-sidebar">
+    <div class="logo" style="display:flex;align-items:center;gap:8px;"><img src="/images/doctor-icon.svg" style="width:26px;height:26px;filter:brightness(10);">VitaGreen Admin</div>
+    <nav>
+      <a href="/admin" class="active">📊 Dashboard</a>
+      <a href="/admin/products">💊 Sản phẩm</a>
+      <a href="/admin/orders">📦 Đơn hàng</a>
+      <a href="/admin/reviews">⭐ Review</a>
+      <a href="/admin/blogs">📝 Blog</a>
+      <a href="/" target="_blank">🌐 Xem website</a>
+      <a href="/admin/logout" style="color:#e24b4a;margin-top:auto;">🚪 Đăng xuất</a>
+    </nav>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-header">
+      <h1>Dashboard</h1>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Tổng sản phẩm</div>
+        <div class="stat-val"><%= totalProducts %></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Tổng đơn hàng</div>
+        <div class="stat-val"><%= totalOrders %></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Đơn chờ xử lý</div>
+        <div class="stat-val" style="color:#d85a30"><%= pendingOrders %></div>
+      </div>
+    </div>
+    <h2 style="font-size:16px;margin-bottom:14px;color:#444;">Đơn hàng mới nhất</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Khách hàng</th><th>SĐT</th><th>Tổng tiền</th><th>Trạng thái</th><th>Ngày</th></tr></thead>
+        <tbody>
+          <% recentOrders.forEach(o => { %>
+          <tr>
+            <td><%= o.customerName %></td>
+            <td><%= o.phone %></td>
+            <td><%= o.totalAmount.toLocaleString('vi-VN') %>đ</td>
+            <td>
+              <span class="badge <%= o.status==='da-giao'?'badge-success':o.status==='huy'?'badge-danger':'badge-warning' %>">
+                <%= o.status === 'cho-xu-ly' ? 'Chờ xử lý' : o.status === 'dang-giao' ? 'Đang giao' : o.status === 'da-giao' ? 'Đã giao' : 'Đã hủy' %>
+              </span>
+            </td>
+            <td><%= new Date(o.createdAt).toLocaleDateString('vi-VN') %></td>
+          </tr>
+          <% }); %>
+          <% if (!recentOrders.length) { %><tr><td colspan="5" style="text-align:center;color:#aaa;padding:24px;">Chưa có đơn hàng nào</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/images/pill-icon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt hàng — VitaGreen</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    .order-page { max-width:960px; margin:0 auto; padding:40px 32px; }
+    .order-page h1 { font-size:26px; font-weight:600; margin-bottom:8px; }
+    .order-page > p { font-size:13px; color:#888; margin-bottom:32px; }
+    .order-layout { display:grid; grid-template-columns:1fr 380px; gap:32px; }
+    .cart-section h2, .form-section h2 { font-size:16px; font-weight:600; margin-bottom:16px; }
+    .cart-item { display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid #f0f0f0; }
+    .cart-item-icon { width:50px; height:50px; border-radius:8px; background:#f0f5fb; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; }
+    .cart-item-name { font-size:14px; font-weight:500; flex:1; }
+    .cart-item-price { font-size:13px; color:#185fa5; font-weight:500; }
+    .cart-item-qty { display:flex; align-items:center; gap:8px; }
+    .qty-mini-btn { width:28px; height:28px; border:1px solid #dde; border-radius:6px; background:white; cursor:pointer; font-size:14px; }
+    .cart-total { padding:16px 0; display:flex; justify-content:space-between; align-items:center; border-top:2px solid #1a1a2e; margin-top:8px; }
+    .cart-total span:first-child { font-size:14px; font-weight:500; }
+    .cart-total span:last-child { font-size:20px; font-weight:600; color:#185fa5; }
+    .empty-cart { text-align:center; padding:40px 0; color:#aaa; font-size:14px; }
+    .submit-btn { width:100%; padding:14px; border-radius:10px; border:none; background:#1a1a2e; color:white; font-size:15px; font-weight:500; cursor:pointer; margin-top:16px; font-family:inherit; }
+    .submit-btn:hover { background:#0b1220; }
+    .success-msg { text-align:center; padding:60px 20px; }
+    .success-msg h2 { font-size:22px; margin-bottom:10px; }
+    .success-msg p { font-size:14px; color:#666; }
+  </style>
+</head>
+<body>
+<div style="background:#1a1a2e; padding:16px 32px; display:flex; justify-content:space-between; align-items:center;">
+  <a href="/" style="color:white; font-size:14px; font-weight:500;">← VitaGreen</a>
+  <span style="color:rgba(255,255,255,0.6); font-size:13px;">Đặt hàng</span>
+</div>
+
+<div class="order-page">
+  <h1>🛒 Đặt hàng</h1>
+  <p>Điền thông tin bên dưới — chúng tôi sẽ liên hệ xác nhận và giao hàng sớm nhất.</p>
+
+  <div class="order-layout">
+    <!-- Cart -->
+    <div class="cart-section">
+      <h2>Giỏ hàng của bạn</h2>
+      <div id="cartItems"><div class="empty-cart">Giỏ hàng đang trống.<br><a href="/" style="color:#378add;">Xem sản phẩm →</a></div></div>
+      <div class="cart-total" id="cartTotal" style="display:none;">
+        <span>Tổng cộng</span>
+        <span id="totalDisplay">0đ</span>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-section">
+      <div class="form-card">
+        <h2>Thông tin giao hàng</h2>
+        <div class="form-group">
+          <label>Họ và tên *</label>
+          <input type="text" id="customerName" placeholder="Nguyễn Văn A" required>
+        </div>
+        <div class="form-group">
+          <label>Số điện thoại *</label>
+          <input type="tel" id="phone" placeholder="0987 427 153" required>
+        </div>
+        <div class="form-group">
+          <label>Địa chỉ giao hàng *</label>
+          <textarea id="address" style="min-height:80px;" placeholder="Số nhà, đường, phường/xã, quận/huyện, TP..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Ghi chú (tùy chọn)</label>
+          <textarea id="note" style="min-height:60px;" placeholder="Ghi chú thêm cho đơn hàng..."></textarea>
+        </div>
+        <div style="background:#f0f6ea; border-radius:8px; padding:12px 14px; font-size:12px; color:#3b6d11; margin-bottom:4px;">
+          💵 Thanh toán khi nhận hàng (COD) — Không cần đặt cọc
+        </div>
+        <button class="submit-btn" onclick="submitOrder()">Đặt hàng ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div class="success-msg" id="successMsg" style="display:none;">
+    <div style="font-size:60px;margin-bottom:16px;">✅</div>
+    <h2>Đặt hàng thành công!</h2>
+    <p>Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất để xác nhận đơn hàng.</p>
+    <p style="margin-top:8px;">📞 Nếu cần hỗ trợ: <strong>0987 427 153</strong></p>
+    <a href="/" style="display:inline-block;margin-top:24px;padding:10px 24px;background:#1a1a2e;color:white;border-radius:8px;font-size:13px;">← Về trang chủ</a>
+  </div>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('hc_cart') || '[]');
+
+function renderCart() {
+  const el = document.getElementById('cartItems');
+  const totalEl = document.getElementById('cartTotal');
+  const totalDisp = document.getElementById('totalDisplay');
+  if (!cart.length) {
+    el.innerHTML = '<div class="empty-cart">Giỏ hàng đang trống.<br><a href="/" style="color:#378add;">Xem sản phẩm →</a></div>';
+    totalEl.style.display = 'none';
+    return;
+  }
+  let html = '';
+  let total = 0;
+  cart.forEach((item, i) => {
+    total += item.price * item.qty;
+    html += `<div class="cart-item">
+      <div class="cart-item-icon">💊</div>
+      <div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${(item.price * item.qty)}đ</div>
+      </div>
+      <div class="cart-item-qty">
+        <button class="qty-mini-btn" onclick="updateQty(${i}, -1)">−</button>
+        <span>${item.qty}</span>
+        <button class="qty-mini-btn" onclick="updateQty(${i}, 1)">+</button>
+        <button class="qty-mini-btn" onclick="removeItem(${i})" style="color:#e24b4a;">✕</button>
+      </div>
+    </div>`;
+  });
+  el.innerHTML = html;
+  totalEl.style.display = 'flex';
+  totalDisp.textContent = total + 'đ';
+}
+
+function updateQty(i, d) {
+  cart[i].qty = Math.max(1, cart[i].qty + d);
+  localStorage.setItem('hc_cart', JSON.stringify(cart));
+  renderCart();
+}
+function removeItem(i) {
+  cart.splice(i, 1);
+  localStorage.setItem('hc_cart', JSON.stringify(cart));
+  renderCart();
+}
+
+async function submitOrder() {
+  if (!cart.length) return alert('Giỏ hàng đang trống!');
+  const name = document.getElementById('customerName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const note = document.getElementById('note').value.trim();
+  if (!name || !phone || !address) return alert('Vui lòng điền đầy đủ thông tin!');
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const items = cart.map(i => ({ productName: i.name, quantity: i.qty, price: i.price }));
+  const res = await fetch('/order', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ customerName: name, phone, address, note, items: JSON.stringify(items), totalAmount: total })
+  });
+  const data = await res.json();
+  if (data.success) {
+    localStorage.removeItem('hc_cart');
+    document.querySelector('.order-layout').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+}
+
+renderCart();
+</script>
+</body>
+</html>
